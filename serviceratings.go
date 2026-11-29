@@ -19,17 +19,6 @@ func newServiceRatings(db *pgxpool.Pool) *ServiceRatings {
 	}
 }
 
-func (ServiceRatings) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS service_ratings(
-	"guild_id" int8 NOT NULL,
-	"ticket_id" int4 NOT NULL,
-	"rating" int2 NOT NULL,
-	FOREIGN KEY("guild_id", "ticket_id") REFERENCES tickets("guild_id", "id"),
-	PRIMARY KEY("guild_id", "ticket_id")
-);`
-}
-
 func (r *ServiceRatings) Get(ctx context.Context, guildId uint64, ticketId int) (rating uint8, ok bool, e error) {
 	query := `SELECT "rating" from service_ratings WHERE "guild_id" = $1 AND "ticket_id" = $2;`
 

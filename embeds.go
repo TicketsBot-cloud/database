@@ -39,33 +39,6 @@ func newEmbedsTable(db *pgxpool.Pool) *EmbedsTable {
 	}
 }
 
-func (s EmbedsTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS embeds(
-	"id" SERIAL NOT NULL UNIQUE,
-	"guild_id" int8 NOT NULL,
-	"title" VARCHAR(255) NULL,
-	"description" TEXT NULL CONSTRAINT description_length CHECK (length(description) <= 4096),
-	"url" VARCHAR(255) NULL,
-	"colour" int4 NULL CONSTRAINT colour_range CHECK (colour >= 0 AND colour <= 16777215),
-	"author_name" VARCHAR(255) NULL,
-	"author_icon_url" VARCHAR(255) NULL,
-	"author_url" VARCHAR(255) NULL,
-	"image_url" VARCHAR(255) NULL,
-	"thumbnail_url" VARCHAR(255) NULL,
-	"footer_text" TEXT NULL CONSTRAINT footer_text_length CHECK (length(footer_text) <= 2048),
-	"footer_icon_url" VARCHAR(255) NULL,
-	"timestamp" TIMESTAMP NULL,
-	PRIMARY KEY("id")
-);
-ALTER TABLE embeds ALTER COLUMN "colour" DROP NOT NULL;
-CREATE INDEX IF NOT EXISTS embeds_guild_id ON embeds("guild_id");
-
-ALTER TABLE embeds ALTER COLUMN "title" TYPE VARCHAR(256);
-ALTER TABLE embeds ALTER COLUMN "author_name" TYPE VARCHAR(256);
-`
-}
-
 func (s *EmbedsTable) GetEmbed(ctx context.Context, id int) (embed CustomEmbed, err error) {
 	query := `
 SELECT 

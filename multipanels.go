@@ -27,22 +27,6 @@ func newMultiMultiPanelTable(db *pgxpool.Pool) *MultiPanelTable {
 	}
 }
 
-func (MultiPanelTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS multi_panels(
-	"id" SERIAL NOT NULL,
-	"message_id" int8 NOT NULL,
-	"channel_id" int8 NOT NULL,
-	"guild_id" int8 NOT NULL,
-	"select_menu" bool DEFAULT 'f',
-	"select_menu_placeholder" VARCHAR(150) DEFAULT NULL,
-	"embed" JSONB DEFAULT NULL,
-	PRIMARY KEY("id")
-);
-CREATE INDEX IF NOT EXISTS multi_panels_guild_id ON multi_panels("guild_id");
-CREATE INDEX IF NOT EXISTS multi_panels_message_id ON multi_panels("message_id");`
-}
-
 func (p *MultiPanelTable) Get(ctx context.Context, id int) (MultiPanel, bool, error) {
 	query := `
 SELECT

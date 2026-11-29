@@ -29,20 +29,6 @@ func newPanelSupportHoursSettingsTable(db *pgxpool.Pool) *PanelSupportHoursSetti
 	return &PanelSupportHoursSettingsTable{db}
 }
 
-func (t PanelSupportHoursSettingsTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS panel_support_hours_settings (
-    "panel_id" INTEGER NOT NULL PRIMARY KEY,
-    "out_of_hours_behaviour" VARCHAR(50) NOT NULL DEFAULT 'block_creation',
-    "out_of_hours_title" VARCHAR(100) NOT NULL DEFAULT 'Support is currently unavailable',
-    "out_of_hours_message" TEXT NOT NULL DEFAULT '',
-    "out_of_hours_colour" int4 DEFAULT NULL,
-    FOREIGN KEY ("panel_id") REFERENCES panels("panel_id") ON DELETE CASCADE
-);
-ALTER TABLE panel_support_hours_settings ALTER COLUMN "out_of_hours_colour" DROP NOT NULL;
-ALTER TABLE panel_support_hours_settings ALTER COLUMN "out_of_hours_colour" DROP DEFAULT;`
-}
-
 // Get retrieves the support hours settings for a panel. Returns the settings, whether they exist, and any error.
 func (t *PanelSupportHoursSettingsTable) Get(ctx context.Context, panelId int) (PanelSupportHoursSettings, bool, error) {
 	query := `

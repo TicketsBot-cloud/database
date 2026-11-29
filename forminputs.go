@@ -35,34 +35,6 @@ func newFormInputTable(db *pgxpool.Pool) *FormInputTable {
 	}
 }
 
-func (f FormInputTable) Schema() string {
-	return `
-	CREATE TABLE IF NOT EXISTS form_input(
-	"id" SERIAL NOT NULL UNIQUE,
-	"form_id" int NOT NULL,
-	"type" int NOT NULL DEFAULT 4,
-	"position" int NOT NULL,
-	"custom_id" VARCHAR(100) UNIQUE NOT NULL,
-	"style" int2 NOT NULL,
-	"label" VARCHAR(255) NOT NULL,
-	"description" VARCHAR(100) NULL,
-	"placeholder" VARCHAR(100) NULL,
-	"required" BOOL NOT NULL DEFAULT 't',
-	"min_length" int2 DEFAULT NULL,
-	"max_length" int2 DEFAULT NULL,
-	"content" VARCHAR(4000) NULL,
-	FOREIGN KEY("form_id") REFERENCES forms("form_id") ON DELETE CASCADE,
-	UNIQUE("form_id", "position") DEFERRABLE INITIALLY DEFERRED,
-	CHECK(position >= 1),
-	CHECK(position <= 5),
-	PRIMARY KEY("id")
-	);
-	CREATE INDEX IF NOT EXISTS form_input_form_id ON form_input("form_id");
-
-	ALTER TABLE form_input ADD COLUMN IF NOT EXISTS "content" VARCHAR(4000) DEFAULT NULL;
-	`
-}
-
 func (f *FormInputTable) Get(ctx context.Context, id int) (input FormInput, ok bool, e error) {
 	query := `SELECT "id", "form_id", "type", "position", "custom_id", "style", "label", "description", "placeholder", "content", "required", "min_length", "max_length" FROM form_input WHERE "id" = $1; `
 

@@ -16,24 +16,6 @@ func newKBArticleFeedback(db *pgxpool.Pool) *KBArticleFeedbackTable {
 	}
 }
 
-func (t KBArticleFeedbackTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS kb_article_feedback(
-	"id" serial NOT NULL,
-	"guild_id" int8 NOT NULL,
-	"article_id" int4 NOT NULL,
-	"panel_id" int4 NULL,
-	"user_id" int8 NOT NULL,
-	"helpful" bool NOT NULL,
-	"created_at" timestamptz NOT NULL DEFAULT now(),
-	FOREIGN KEY("article_id") REFERENCES kb_articles("id") ON DELETE CASCADE,
-	PRIMARY KEY("id")
-);
-CREATE UNIQUE INDEX IF NOT EXISTS kb_article_feedback_article_user_uindex ON kb_article_feedback("article_id", "user_id");
-CREATE INDEX IF NOT EXISTS kb_article_feedback_guild_id_idx ON kb_article_feedback("guild_id");
-`
-}
-
 // Set records a single feedback vote for an article. Feedback is deduplicated per
 // (article, user): a user's first vote is kept and later clicks are ignored, so the
 // count reflects distinct users rather than clicks.

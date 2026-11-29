@@ -23,22 +23,6 @@ func newEmbedFieldsTable(db *pgxpool.Pool) *EmbedFieldsTable {
 	}
 }
 
-func (s EmbedFieldsTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS embed_fields(
-	"id" SERIAL NOT NULL UNIQUE,
-	"embed_id" int NOT NULL,
-	"name" VARCHAR(255) NOT NULL,
-	"value" TEXT NOT NULL CONSTRAINT value_length CHECK (length(value) <= 1024),
-	"inline" BOOL NOT NULL,
-	FOREIGN KEY("embed_id") REFERENCES embeds("id") ON DELETE CASCADE,
-	PRIMARY KEY("id")
-);
-
-ALTER TABLE embed_fields ALTER COLUMN "name" TYPE VARCHAR(256);
-`
-}
-
 func (s *EmbedFieldsTable) GetField(ctx context.Context, id int) (field EmbedField, err error) {
 	query := `
 SELECT 

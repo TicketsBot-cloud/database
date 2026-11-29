@@ -34,9 +34,6 @@ func newPanelAccessControlRules(db *pgxpool.Pool) *PanelAccessControlRules {
 }
 
 var (
-	//go:embed sql/panel_access_control_rules/schema.sql
-	panelAccessControlRulesSchema string
-
 	//go:embed sql/panel_access_control_rules/delete_rules.sql
 	panelAccessControlRulesDelete string
 
@@ -52,10 +49,6 @@ var (
 	//go:embed sql/panel_access_control_rules/insert.sql
 	panelAccessControlRulesInsert string
 )
-
-func (p PanelAccessControlRules) Schema() string {
-	return panelAccessControlRulesSchema
-}
 
 func (p *PanelAccessControlRules) GetAll(ctx context.Context, panelId int) ([]PanelAccessControlRule, error) {
 	rows, err := p.Query(ctx, panelAccessControlRulesGetAll, panelId)

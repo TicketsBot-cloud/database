@@ -14,9 +14,6 @@ type MultiServerSkus struct {
 }
 
 var (
-	//go:embed sql/multi_server_skus/schema.sql
-	multiServerSkusSchema string
-
 	//go:embed sql/multi_server_skus/get_permitted_server_count.sql
 	multiServerSkusGetPermittedServerCount string
 
@@ -31,10 +28,6 @@ func newMultiServerSkusTable(db *pgxpool.Pool) *MultiServerSkus {
 	return &MultiServerSkus{
 		db,
 	}
-}
-
-func (MultiServerSkus) Schema() string {
-	return multiServerSkusSchema
 }
 
 // Upsert inserts or updates a multi-server SKU entry within a transaction.

@@ -9,11 +9,11 @@ import (
 )
 
 type DashboardOnboarding struct {
-	GuildId              uint64     `json:"guild_id,string"`
-	OnboardingCompleted  bool       `json:"onboarding_completed"`
+	GuildId               uint64     `json:"guild_id,string"`
+	OnboardingCompleted   bool       `json:"onboarding_completed"`
 	OnboardingCompletedAt *time.Time `json:"onboarding_completed_at"`
-	CurrentStep          int16      `json:"current_step"`
-	Skipped              bool       `json:"skipped"`
+	CurrentStep           int16      `json:"current_step"`
+	Skipped               bool       `json:"skipped"`
 }
 
 type DashboardOnboardingTable struct {
@@ -24,19 +24,6 @@ func newDashboardOnboardingTable(pool *pgxpool.Pool) *DashboardOnboardingTable {
 	return &DashboardOnboardingTable{
 		pool,
 	}
-}
-
-func (t DashboardOnboardingTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS dashboard_onboarding(
-	"guild_id"                INT8 NOT NULL,
-	"onboarding_completed"    BOOL NOT NULL DEFAULT false,
-	"onboarding_completed_at" TIMESTAMPTZ DEFAULT NULL,
-	"current_step"            INT2 NOT NULL DEFAULT 0,
-	"skipped"                 BOOL NOT NULL DEFAULT false,
-	PRIMARY KEY("guild_id")
-);
-`
 }
 
 func (t *DashboardOnboardingTable) Get(ctx context.Context, guildId uint64) (DashboardOnboarding, error) {

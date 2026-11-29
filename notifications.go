@@ -24,9 +24,6 @@ type Notification struct {
 }
 
 var (
-	//go:embed sql/notifications/schema.sql
-	notificationsSchema string
-
 	//go:embed sql/notifications/create.sql
 	notificationsCreate string
 
@@ -48,10 +45,6 @@ var (
 
 func newNotificationsTable(pool *pgxpool.Pool) *NotificationsTable {
 	return &NotificationsTable{pool}
-}
-
-func (NotificationsTable) Schema() string {
-	return notificationsSchema
 }
 
 func (t *NotificationsTable) Create(ctx context.Context, userId uint64, category, title, body string, link *string) (Notification, error) {

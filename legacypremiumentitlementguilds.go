@@ -19,9 +19,6 @@ type LegacyPremiumEntitlementGuilds struct {
 }
 
 var (
-	//go:embed sql/legacy_premium_entitlement_guilds/schema.sql
-	legacyPremiumEntitlementGuildsSchema string
-
 	//go:embed sql/legacy_premium_entitlement_guilds/list_for_user.sql
 	legacyPremiumEntitlementGuildsListForUser string
 
@@ -39,10 +36,6 @@ func newLegacyPremiumEntitlementGuildsTable(db *pgxpool.Pool) *LegacyPremiumEnti
 	return &LegacyPremiumEntitlementGuilds{
 		db,
 	}
-}
-
-func (LegacyPremiumEntitlementGuilds) Schema() string {
-	return legacyPremiumEntitlementGuildsSchema
 }
 
 func (g *LegacyPremiumEntitlementGuilds) ListForUser(ctx context.Context, tx pgx.Tx, userId uint64) ([]LegacyPremiumEntitlementGuildRecord, error) {

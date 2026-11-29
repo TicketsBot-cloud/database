@@ -38,55 +38,6 @@ func newKBArticles(db *pgxpool.Pool) *KBArticlesTable {
 	}
 }
 
-func (t KBArticlesTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS kb_articles(
-	"id" SERIAL,
-	"guild_id" int8 NOT NULL,
-	"title" varchar(100) NOT NULL,
-	"slug" varchar(100) NOT NULL,
-	"description" varchar(255) DEFAULT NULL,
-	"content" text DEFAULT NULL CONSTRAINT kb_content_length CHECK (length(content) <= 4096),
-	"embed" JSONB DEFAULT NULL,
-	"category_ids" int4[] DEFAULT '{}',
-	"keywords" text[] DEFAULT '{}',
-	"position" int4 NOT NULL DEFAULT 0,
-	"published" bool NOT NULL DEFAULT true,
-	"show_helpful_count" bool NOT NULL DEFAULT false,
-	"helpful_count" int4 NOT NULL DEFAULT 0,
-	"not_helpful_count" int4 NOT NULL DEFAULT 0,
-	"search_vector" tsvector,
-	"created_at" timestamptz NOT NULL DEFAULT NOW(),
-	"updated_at" timestamptz NOT NULL DEFAULT NOW(),
-	PRIMARY KEY("id"),
-	UNIQUE("guild_id", "slug")
-);
-CREATE INDEX IF NOT EXISTS kb_articles_guild_id_idx ON kb_articles("guild_id");
-CREATE INDEX IF NOT EXISTS kb_articles_keywords_idx ON kb_articles USING GIN("keywords");
-
-CREATE INDEX IF NOT EXISTS kb_articles_search_idx ON kb_articles USING GIN("search_vector");
-
-CREATE OR REPLACE FUNCTION kb_articles_search_vector_update() RETURNS trigger AS $$
-BEGIN
-	NEW.search_vector :=
-		setweight(to_tsvector('english', coalesce(NEW.title, '')), 'A') ||
-		setweight(to_tsvector('english', coalesce(NEW.content, '')), 'B') ||
-		setweight(to_tsvector('english', coalesce(array_to_string(NEW.keywords, ' '), '')), 'C');
-	RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
-ALTER TABLE kb_articles ADD COLUMN IF NOT EXISTS "show_helpful_count" bool NOT NULL DEFAULT false;
-ALTER TABLE kb_articles ADD COLUMN IF NOT EXISTS "helpful_count" int4 NOT NULL DEFAULT 0;
-ALTER TABLE kb_articles ADD COLUMN IF NOT EXISTS "not_helpful_count" int4 NOT NULL DEFAULT 0;
-
-DROP TRIGGER IF EXISTS kb_articles_search_vector_trigger ON kb_articles;
-CREATE TRIGGER kb_articles_search_vector_trigger
-	BEFORE INSERT OR UPDATE ON kb_articles
-	FOR EACH ROW EXECUTE FUNCTION kb_articles_search_vector_update();
-`
-}
-
 var kbArticleColumns = `"id", "guild_id", "title", "slug", "description", "content", "embed", "category_ids", "keywords", "position", "published", "show_helpful_count", "helpful_count", "not_helpful_count", "created_at", "updated_at"`
 
 func scanKBArticle(row pgx.Row) (KBArticle, error) {

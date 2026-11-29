@@ -17,15 +17,6 @@ func newStaffOverride(db *pgxpool.Pool) *StaffOverride {
 	}
 }
 
-func (s StaffOverride) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS staff_override(
-	"guild_id" int8 NOT NULL UNIQUE,
-	"expires" timestamptz NOT NULL,
-	PRIMARY KEY("guild_id")
-);`
-}
-
 func (s *StaffOverride) HasActiveOverride(ctx context.Context, guildId uint64) (bool, error) {
 	query := `
 SELECT "expires" 

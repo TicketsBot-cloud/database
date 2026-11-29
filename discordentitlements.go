@@ -14,9 +14,6 @@ type DiscordEntitlements struct {
 }
 
 var (
-	//go:embed sql/discord_entitlements/schema.sql
-	discordEntitlementsSchema string
-
 	//go:embed sql/discord_entitlements/create.sql
 	discordEntitlementsCreate string
 
@@ -31,10 +28,6 @@ func newDiscordEntitlementsTable(db *pgxpool.Pool) *DiscordEntitlements {
 	return &DiscordEntitlements{
 		db,
 	}
-}
-
-func (DiscordEntitlements) Schema() string {
-	return discordEntitlementsSchema
 }
 
 func (e *DiscordEntitlements) Create(ctx context.Context, tx pgx.Tx, discordId uint64, entitlementId uuid.UUID) error {

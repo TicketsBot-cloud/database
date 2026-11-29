@@ -17,15 +17,6 @@ func newGuildLeaveTime(db *pgxpool.Pool) *GuildLeaveTime {
 	}
 }
 
-func (GuildLeaveTime) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS guild_leave_time(
-	"guild_id" int8 NOT NULL UNIQUE,
-	"leave_time" timestamptz NOT NULL,
-	PRIMARY KEY("guild_id")
-);`
-}
-
 func (c *GuildLeaveTime) GetBefore(ctx context.Context, before time.Duration) (ids []uint64, e error) {
 	query := `
 SELECT "guild_id"

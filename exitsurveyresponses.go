@@ -29,9 +29,6 @@ func newExitSurveyResponses(db *pgxpool.Pool) *ExitSurveyResponses {
 }
 
 var (
-	//go:embed sql/exit_survey_responses/schema.sql
-	exitSurveyResponsesSchema string
-
 	//go:embed sql/exit_survey_responses/add_responses.sql
 	exitSurveyResponsesAdd string
 
@@ -44,10 +41,6 @@ var (
 	//go:embed sql/exit_survey_responses/has_response.sql
 	exitSurveyHasResponse string
 )
-
-func (e *ExitSurveyResponses) Schema() string {
-	return exitSurveyResponsesSchema
-}
 
 func (e *ExitSurveyResponses) AddResponses(ctx context.Context, guildId uint64, ticketId int, formId int, responses map[int]string) error {
 	ctx, cancel := context.WithTimeout(ctx, defaultTransactionTimeout)

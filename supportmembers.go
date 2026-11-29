@@ -16,16 +16,6 @@ func newSupportTeamMembersTable(db *pgxpool.Pool) *SupportTeamMembersTable {
 	}
 }
 
-func (s SupportTeamMembersTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS support_team_members(
-	"team_id" int NOT NULL,
-	"user_id" int8 NOT NULL,
-	FOREIGN KEY("team_id") REFERENCES support_team("id") ON DELETE CASCADE ON UPDATE CASCADE,
-	PRIMARY KEY("team_id", "user_id")
-);`
-}
-
 func (s *SupportTeamMembersTable) Get(ctx context.Context, teamId int) (members []uint64, e error) {
 	rows, err := s.Query(ctx, `SELECT "user_id" from support_team_members WHERE "team_id" = $1;`, teamId)
 	if err != nil {

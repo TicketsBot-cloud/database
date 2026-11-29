@@ -36,22 +36,6 @@ func newSettingsTable(db *pgxpool.Pool) *SettingsTable {
 	}
 }
 
-func (s SettingsTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS settings(
-	"guild_id" int8 NOT NULL,
-	"context_menu_permission_level" int DEFAULT '0',
-	"context_menu_add_sender" bool DEFAULT 't',
-	"context_menu_panel" int DEFAULT NULL,
-	"anonymise_dashboard_responses" bool DEFAULT 'f',
-	"ticket_limit" int2 NOT NULL DEFAULT 10,
-	FOREIGN KEY("context_menu_panel") REFERENCES panels("panel_id") ON DELETE SET NULL,
-	PRIMARY KEY("guild_id")
-);
-ALTER TABLE settings ADD COLUMN IF NOT EXISTS "ticket_limit" int2 NOT NULL DEFAULT 10;
-`
-}
-
 func (s *SettingsTable) Get(ctx context.Context, guildId uint64) (Settings, error) {
 	query := `
 SELECT

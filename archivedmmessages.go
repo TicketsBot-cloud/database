@@ -23,19 +23,12 @@ func newArchiveDmMessages(db *pgxpool.Pool) *ArchiveDmMessages {
 }
 
 var (
-	//go:embed sql/archive_dm_messages/schema.sql
-	archiveDmMessagesSchema string
-
 	//go:embed sql/archive_dm_messages/insert.sql
 	archiveDmMessagesInsert string
 
 	//go:embed sql/archive_dm_messages/get.sql
 	archiveDmMessagesGet string
 )
-
-func (d *ArchiveDmMessages) Schema() string {
-	return archiveDmMessagesSchema
-}
 
 func (d *ArchiveDmMessages) Set(ctx context.Context, guildId uint64, ticketId int, messageId uint64) error {
 	_, err := d.Exec(ctx, archiveDmMessagesInsert, guildId, ticketId, messageId)

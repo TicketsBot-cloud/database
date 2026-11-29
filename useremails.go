@@ -23,9 +23,6 @@ type UserEmail struct {
 }
 
 var (
-	//go:embed sql/user_emails/schema.sql
-	userEmailsSchema string
-
 	//go:embed sql/user_emails/upsert.sql
 	userEmailsUpsert string
 
@@ -41,10 +38,6 @@ var (
 
 func newUserEmails(db *pgxpool.Pool) *UserEmails {
 	return &UserEmails{db}
-}
-
-func (UserEmails) Schema() string {
-	return userEmailsSchema
 }
 
 func (t *UserEmails) Upsert(ctx context.Context, userId uint64, email string) error {

@@ -18,19 +18,6 @@ func newPanelTeamsTable(db *pgxpool.Pool) *PanelTeamsTable {
 	}
 }
 
-func (p PanelTeamsTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS panel_teams(
-	"panel_id" int NOT NULL,
-	"team_id" int NOT NULL,
-	FOREIGN KEY("panel_id") REFERENCES panels("panel_id") ON DELETE CASCADE ON UPDATE CASCADE,
-	FOREIGN KEY("team_id") REFERENCES support_team("id") ON DELETE CASCADE ON UPDATE CASCADE,
-	PRIMARY KEY("panel_id", "team_id")
-);
-CREATE INDEX IF NOT EXISTS panel_teams_panel_id ON panel_teams("panel_id");
-`
-}
-
 func (p *PanelTeamsTable) GetTeams(ctx context.Context, panelId int) (teams []SupportTeam, e error) {
 	query := `
 SELECT support_team.id, support_team.guild_id, support_team.name, support_team.on_call_role_id

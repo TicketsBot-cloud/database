@@ -44,16 +44,6 @@ func newClaimSettingsTable(db *pgxpool.Pool) *ClaimSettingsTable {
 	return &ClaimSettingsTable{db}
 }
 
-func (c ClaimSettingsTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS claim_settings(
-	"guild_id" int8 NOT NULL,
-	"switch_panel_claim_behavior" int2 NOT NULL DEFAULT 0,
-	PRIMARY KEY("guild_id")
-);
-`
-}
-
 func (c *ClaimSettingsTable) Get(ctx context.Context, guildId uint64) (settings ClaimSettings, e error) {
 	query := `SELECT "switch_panel_claim_behavior" FROM claim_settings WHERE "guild_id" = $1;`
 	if err := c.QueryRow(ctx, query, guildId).Scan(&settings.SwitchPanelClaimBehavior); err != nil {

@@ -16,16 +16,6 @@ func newWhitelabelGuilds(db *pgxpool.Pool) *WhitelabelGuilds {
 	}
 }
 
-func (w WhitelabelGuilds) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS whitelabel_guilds(
-	"bot_id" int8 NOT NULL,
-	"guild_id" int8 NOT NULL,
-	FOREIGN KEY("bot_id") REFERENCES whitelabel("bot_id") ON DELETE CASCADE ON UPDATE CASCADE,
-	PRIMARY KEY("bot_id", "guild_id")
-);`
-}
-
 func (w *WhitelabelGuilds) GetGuilds(ctx context.Context, botId uint64) (guilds []uint64, e error) {
 	query := `SELECT "guild_id" from whitelabel_guilds WHERE "bot_id"=$1;`
 

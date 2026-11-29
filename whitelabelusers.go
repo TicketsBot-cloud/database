@@ -18,15 +18,6 @@ func newWhitelabelUsers(db *pgxpool.Pool) *WhitelabelUsers {
 	}
 }
 
-func (p WhitelabelUsers) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS whitelabel_users(
-	"user_id" int8 NOT NULL UNIQUE,
-	"expiry" timestamp NOT NULL,
-	PRIMARY KEY("user_id")
-);`
-}
-
 func (p *WhitelabelUsers) IsPremium(ctx context.Context, userId uint64) (bool, error) {
 	expiry, err := p.GetExpiry(ctx, userId)
 	if err != nil {

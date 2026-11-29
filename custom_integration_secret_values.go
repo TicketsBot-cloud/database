@@ -21,23 +21,6 @@ func newCustomIntegrationSecretValuesTable(db *pgxpool.Pool) *CustomIntegrationS
 	}
 }
 
-func (i CustomIntegrationSecretValuesTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS custom_integration_secret_values(
-	"secret_id" SERIAL NOT NULL UNIQUE,
-	"integration_id" int NOT NULL,
-    "guild_id" int8 NOT NULL,
-	"value" VARCHAR(255) NOT NULL,
-    FOREIGN KEY("integration_id") REFERENCES custom_integrations("id") ON DELETE CASCADE,
-	FOREIGN KEY("secret_id") REFERENCES custom_integration_secrets("id") ON DELETE CASCADE,
-	FOREIGN KEY("integration_id", "guild_id") REFERENCES custom_integration_guilds("integration_id", "guild_id") ON DELETE CASCADE,
-	PRIMARY KEY("secret_id", "guild_id")
-);
-CREATE INDEX IF NOT EXISTS custom_integration_secret_values_integration_id_idx ON custom_integration_secret_values("integration_id");
-CREATE INDEX IF NOT EXISTS custom_integration_secret_values_guild_id_idx ON custom_integration_secret_values("guild_id");
-`
-}
-
 func (i *CustomIntegrationSecretValuesTable) Get(ctx context.Context, integrationId int, guildId uint64) (map[CustomIntegrationSecret]string, error) {
 	query := `
 SELECT values.secret_id, values.integration_id, secrets.name, values.value
