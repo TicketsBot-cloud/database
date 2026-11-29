@@ -88,45 +88,6 @@ func newTicketTable(db *pgxpool.Pool) *TicketTable {
 	}
 }
 
-func (t TicketTable) Schema() string {
-	return `
-DO $$
-BEGIN
-	CREATE TYPE ticket_status AS ENUM ('OPEN', 'PENDING', 'CLOSED');
-EXCEPTION
-	WHEN duplicate_object THEN NULL;
-END $$;
-
-CREATE TABLE IF NOT EXISTS tickets(
-	"id" int4 NOT NULL,
-	"guild_id" int8 NOT NULL,
-	"channel_id" int8 UNIQUE,
-	"user_id" int8 NOT NULL,
-	"open" bool NOT NULL,
-	"open_time" timestamptz NOT NULL,
-	"welcome_message_id" int8,
-	"panel_id" int,
-	"has_transcript" bool NOT NULL DEFAULT 'f',
-	"close_time" timestamptz DEFAULT NULL,
-    "is_thread" bool NOT NULL DEFAULT 'f',
-    "join_message_id" int8 DEFAULT NULL,
-    "notes_thread_id" int8 DEFAULT NULL,
-    "status" ticket_status NOT NULL,
-    "source" int2 NOT NULL DEFAULT 0,
-	FOREIGN KEY("panel_id") REFERENCES panels("panel_id") ON DELETE SET NULL ON UPDATE CASCADE,
-	PRIMARY KEY("id", "guild_id")
-);
-CREATE TABLE IF NOT EXISTS guild_ticket_counters (
-    guild_id bigint PRIMARY KEY,
-    last_ticket_id integer NOT NULL DEFAULT 0
-);
-CREATE INDEX IF NOT EXISTS tickets_channel_id ON tickets("channel_id");
-CREATE INDEX IF NOT EXISTS tickets_panel_id ON tickets("panel_id");
-CREATE INDEX IF NOT EXISTS tickets_guild_id_open_time ON tickets("guild_id", "open_time");
-ALTER TABLE tickets ADD COLUMN IF NOT EXISTS "source" int2 NOT NULL DEFAULT 0;
-`
-}
-
 func (t *TicketTable) Create(ctx context.Context, guildId, userId uint64, isThread bool, panelId *int, source TicketSource) (id int, err error) {
 	tx, err := t.Begin(ctx)
 	if err != nil {

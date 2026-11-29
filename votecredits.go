@@ -13,9 +13,6 @@ type VoteCredits struct {
 }
 
 var (
-	//go:embed sql/vote_credits/schema.sql
-	voteCreditsSchema string
-
 	//go:embed sql/vote_credits/get.sql
 	voteCreditsGet string
 
@@ -30,10 +27,6 @@ func newVoteCreditsTable(db *pgxpool.Pool) *VoteCredits {
 	return &VoteCredits{
 		db,
 	}
-}
-
-func (VoteCredits) Schema() string {
-	return voteCreditsSchema
 }
 
 func (v *VoteCredits) Get(ctx context.Context, tx pgx.Tx, userId uint64) (int, error) {

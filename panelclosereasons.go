@@ -52,18 +52,6 @@ func (r PanelCloseReasons) Resolve(reason string) (string, bool) {
 	return reason, r.AllowCustom
 }
 
-func (PanelCloseReasonsTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS panel_close_reasons(
-	"panel_id" int NOT NULL,
-	"reasons" text[] NOT NULL DEFAULT '{}',
-	"allow_custom" bool NOT NULL DEFAULT true,
-	FOREIGN KEY("panel_id") REFERENCES panels("panel_id") ON DELETE CASCADE ON UPDATE CASCADE,
-	PRIMARY KEY("panel_id")
-);
-`
-}
-
 func (t *PanelCloseReasonsTable) Get(ctx context.Context, panelId int) (PanelCloseReasons, error) {
 	query := `SELECT "reasons", "allow_custom" FROM panel_close_reasons WHERE "panel_id" = $1;`
 

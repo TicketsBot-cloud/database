@@ -16,9 +16,6 @@ type SubscriptionSkus struct {
 }
 
 var (
-	//go:embed sql/subscription_skus/schema.sql
-	subscriptionSkusSchema string
-
 	//go:embed sql/subscription_skus/get.sql
 	subscriptionSkusGet string
 
@@ -36,10 +33,6 @@ func newSubscriptionSkusTable(db *pgxpool.Pool) *SubscriptionSkus {
 	return &SubscriptionSkus{
 		db,
 	}
-}
-
-func (SubscriptionSkus) Schema() string {
-	return subscriptionSkusSchema
 }
 
 func (e *SubscriptionSkus) GetSku(ctx context.Context, tx pgx.Tx, skuId uuid.UUID) (*model.SubscriptionSku, error) {

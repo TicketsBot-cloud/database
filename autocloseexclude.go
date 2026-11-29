@@ -15,17 +15,6 @@ func newAutoCloseExclude(db *pgxpool.Pool) *AutoCloseExclude {
 	}
 }
 
-func (a AutoCloseExclude) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS auto_close_exclude(
-	"guild_id" int8 NOT NULL,
-	"ticket_id" int4 NOT NULL,
-	FOREIGN KEY("guild_id", "ticket_id") REFERENCES tickets("guild_id", "id"),
-	PRIMARY KEY("guild_id", "ticket_id")
-);
-`
-}
-
 func (a *AutoCloseExclude) IsExcluded(ctx context.Context, guildId uint64, ticketId int) (excluded bool, e error) {
 	query := `
 SELECT COUNT(*)

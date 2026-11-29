@@ -30,26 +30,6 @@ func newSupportTeamPermissionsTable(db *pgxpool.Pool) *SupportTeamPermissionsTab
 	}
 }
 
-func (c SupportTeamPermissionsTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS support_team_permissions(
-	"team_id"                 int  NOT NULL,
-	"add_reactions"            bool NOT NULL DEFAULT 't',
-	"send_messages"            bool NOT NULL DEFAULT 't',
-	"send_tts_messages"        bool NOT NULL DEFAULT 't',
-	"embed_links"              bool NOT NULL DEFAULT 't',
-	"attach_files"             bool NOT NULL DEFAULT 't',
-	"mention_everyone"         bool NOT NULL DEFAULT 'f',
-	"use_external_emojis"      bool NOT NULL DEFAULT 't',
-	"use_application_commands" bool NOT NULL DEFAULT 't',
-	"use_external_stickers"    bool NOT NULL DEFAULT 't',
-	"send_voice_messages"      bool NOT NULL DEFAULT 't',
-	FOREIGN KEY("team_id") REFERENCES support_team("id") ON DELETE CASCADE ON UPDATE CASCADE,
-	PRIMARY KEY("team_id")
-);
-`
-}
-
 func defaultSupportTeamPermissions() SupportTeamPermissions {
 	return SupportTeamPermissions{
 		AddReactions:           true,

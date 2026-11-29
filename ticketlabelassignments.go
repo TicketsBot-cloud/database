@@ -18,21 +18,6 @@ func newTicketLabelAssignmentsTable(db *pgxpool.Pool) *TicketLabelAssignmentsTab
 	}
 }
 
-func (t TicketLabelAssignmentsTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS ticket_label_assignments(
-	"guild_id" int8 NOT NULL,
-	"ticket_id" int4 NOT NULL,
-	"label_id" int4 NOT NULL,
-	FOREIGN KEY("guild_id", "ticket_id") REFERENCES tickets("guild_id", "id") ON DELETE CASCADE,
-	FOREIGN KEY("guild_id", "label_id") REFERENCES ticket_labels("guild_id", "label_id") ON DELETE CASCADE,
-	PRIMARY KEY("guild_id", "ticket_id", "label_id")
-);
-CREATE INDEX IF NOT EXISTS tkla_guild_ticket_idx ON ticket_label_assignments("guild_id", "ticket_id");
-CREATE INDEX IF NOT EXISTS tkla_guild_label_idx ON ticket_label_assignments("guild_id", "label_id");
-`
-}
-
 func (t *TicketLabelAssignmentsTable) GetLabelNameByTicket(ctx context.Context, guildId uint64, ticketId int) (map[int]string, error) {
 	query := `SELECT tla."label_id", tl."name" FROM ticket_label_assignments tla JOIN ticket_labels tl ON tla.guild_id = tl.guild_id AND tla.label_id = tl.label_id WHERE tla.guild_id = $1 AND tla.ticket_id = $2;`
 

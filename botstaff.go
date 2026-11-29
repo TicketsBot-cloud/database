@@ -30,17 +30,6 @@ func newBotStaff(db *pgxpool.Pool) *BotStaff {
 	}
 }
 
-func (s BotStaff) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS bot_staff(
-	"user_id" int8 NOT NULL UNIQUE,
-	"tier" TEXT NOT NULL DEFAULT 'helper',
-	PRIMARY KEY("user_id")
-);
-
-ALTER TABLE bot_staff ADD COLUMN IF NOT EXISTS "global_view" bool NOT NULL DEFAULT false;`
-}
-
 func (s *BotStaff) IsStaff(ctx context.Context, userId uint64) (isStaff bool, err error) {
 	query := `
 SELECT EXISTS (

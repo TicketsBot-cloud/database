@@ -19,19 +19,12 @@ func newDashboardUsersTable(db *pgxpool.Pool) *DashboardUsersTable {
 }
 
 var (
-	//go:embed sql/dashboard_users/schema.sql
-	dashboardUsersSchema string
-
 	//go:embed sql/dashboard_users/upsert.sql
 	dashboardUsersUpsert string
 
 	//go:embed sql/dashboard_users/purge_old_users.sql
 	dashboardPurgeOldUsers string
 )
-
-func (d *DashboardUsersTable) Schema() string {
-	return dashboardUsersSchema
-}
 
 func (d *DashboardUsersTable) UpdateLastSeen(ctx context.Context, userId uint64) error {
 	_, err := d.Exec(ctx, dashboardUsersUpsert, userId, time.Now())

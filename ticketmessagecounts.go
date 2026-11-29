@@ -16,20 +16,6 @@ func newTicketMessageCounts(db *pgxpool.Pool) *TicketMessageCounts {
 	return &TicketMessageCounts{db}
 }
 
-func (t TicketMessageCounts) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS ticket_message_counts(
-	"guild_id" int8 NOT NULL,
-	"ticket_id" int4 NOT NULL,
-	"staff_messages" int4 NOT NULL DEFAULT 0,
-	"user_messages" int4 NOT NULL DEFAULT 0,
-	FOREIGN KEY("guild_id", "ticket_id") REFERENCES tickets("guild_id", "id"),
-	PRIMARY KEY("guild_id", "ticket_id")
-);
-CREATE INDEX IF NOT EXISTS ticket_message_counts_guild_id ON ticket_message_counts("guild_id");
-`
-}
-
 type MessageCounts struct {
 	GuildId       uint64 `json:"guild_id"`
 	TicketId      int    `json:"ticket_id"`

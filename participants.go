@@ -24,18 +24,6 @@ func newParticipantTable(db *pgxpool.Pool) *ParticipantTable {
 	}
 }
 
-func (p ParticipantTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS participant(
-	"guild_id" int8 NOT NULL,
-	"ticket_id" int4 NOT NULL,
-	"user_id" int8 NOT NULL,
-	FOREIGN KEY("guild_id", "ticket_id") REFERENCES tickets("guild_id", "id"),
-	PRIMARY KEY("guild_id", "ticket_id", "user_id")
-);
-`
-}
-
 func (p *ParticipantTable) GetParticipants(ctx context.Context, guildId uint64, ticketId int) (participants []uint64, err error) {
 	query := `
 SELECT "user_id"

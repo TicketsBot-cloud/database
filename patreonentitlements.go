@@ -21,9 +21,6 @@ func newPatreonEntitlements(db *pgxpool.Pool) *PatreonEntitlements {
 }
 
 var (
-	//go:embed sql/patreon_entitlements/schema.sql
-	patreonEntitlementsSchema string
-
 	//go:embed sql/patreon_entitlements/insert.sql
 	patreonEntitlementsInsert string
 
@@ -36,10 +33,6 @@ var (
 	//go:embed sql/patreon_entitlements/delete_by_user.sql
 	patreonEntitlementsDeleteByUser string
 )
-
-func (e PatreonEntitlements) Schema() string {
-	return patreonEntitlementsSchema
-}
 
 func (e *PatreonEntitlements) Insert(ctx context.Context, tx pgx.Tx, entitlementId uuid.UUID, userId uint64) error {
 	_, err := tx.Exec(ctx, patreonEntitlementsInsert, entitlementId, userId)

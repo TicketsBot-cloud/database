@@ -25,21 +25,6 @@ func newKBCategories(db *pgxpool.Pool) *KBCategoriesTable {
 	}
 }
 
-func (t KBCategoriesTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS kb_categories(
-	"id" SERIAL,
-	"guild_id" int8 NOT NULL,
-	"name" varchar(50) NOT NULL,
-	"emoji" varchar(64) DEFAULT NULL,
-	"position" int4 NOT NULL DEFAULT 0,
-	PRIMARY KEY("id"),
-	UNIQUE("guild_id", "name")
-);
-CREATE INDEX IF NOT EXISTS kb_categories_guild_id_idx ON kb_categories("guild_id");
-`
-}
-
 func (t *KBCategoriesTable) GetByGuild(ctx context.Context, guildId uint64) ([]KBCategory, error) {
 	query := `
 SELECT "id", "guild_id", "name", "emoji", "position"

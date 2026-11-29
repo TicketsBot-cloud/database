@@ -28,22 +28,6 @@ func newTag(db *pgxpool.Pool) *TagsTable {
 	}
 }
 
-func (t TagsTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS tags(
-	"tag_id" varchar(16) NOT NULL,
-	"guild_id" int8 NOT NULL,
-	"content" text DEFAULT NULL CONSTRAINT content_length CHECK (length(content) <= 4096),
-	"embed" JSONB DEFAULT NULL,
-	"application_command_id" int8 DEFAULT NULL,
-	PRIMARY KEY("guild_id", "tag_id")
-);
-CREATE INDEX IF NOT EXISTS tags_guild_id_idx ON tags("guild_id");
-
-ALTER TABLE tags ADD COLUMN IF NOT EXISTS "kb_article_id" int4 DEFAULT NULL;
-`
-}
-
 func (t *TagsTable) Exists(ctx context.Context, guildId uint64, tagId string) (exists bool, err error) {
 	query := `SELECT EXISTS(SELECT 1 FROM tags WHERE "guild_id" = $1 AND LOWER("tag_id") = LOWER($2));`
 	err = t.QueryRow(ctx, query, guildId, tagId).Scan(&exists)

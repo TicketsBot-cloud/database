@@ -16,17 +16,6 @@ func newPanelUserMention(db *pgxpool.Pool) *PanelUserMention {
 	}
 }
 
-func (p PanelUserMention) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS panel_user_mentions(
-	"panel_id" int NOT NULL,
-	"should_mention_user" bool NOT NULL,
-	FOREIGN KEY("panel_id") REFERENCES panels("panel_id") ON DELETE CASCADE ON UPDATE CASCADE,
-	PRIMARY KEY("panel_id")
-);
-`
-}
-
 func (p *PanelUserMention) ShouldMentionUser(ctx context.Context, panelId int) (shouldMention bool, e error) {
 	query := `SELECT "should_mention_user" from panel_user_mentions WHERE "panel_id"=$1;`
 

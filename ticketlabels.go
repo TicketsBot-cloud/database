@@ -24,20 +24,6 @@ func newTicketLabelsTable(db *pgxpool.Pool) *TicketLabelsTable {
 	}
 }
 
-func (t TicketLabelsTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS ticket_labels(
-	"guild_id" int8 NOT NULL,
-	"label_id" SERIAL,
-	"name" varchar(32) NOT NULL,
-	"colour" int4 NOT NULL DEFAULT 4869178,
-	PRIMARY KEY("guild_id", "label_id"),
-	UNIQUE("guild_id", "name")
-);
-CREATE INDEX IF NOT EXISTS ticket_labels_guild_id_idx ON ticket_labels("guild_id");
-`
-}
-
 func (t *TicketLabelsTable) GetByGuild(ctx context.Context, guildId uint64) ([]TicketLabel, error) {
 	query := `SELECT "guild_id", "label_id", "name", "colour" FROM ticket_labels WHERE "guild_id" = $1 ORDER BY "label_id" ASC;`
 
