@@ -17,10 +17,6 @@ func newActiveLanguage(db *pgxpool.Pool) *ActiveLanguage {
 	}
 }
 
-func (l ActiveLanguage) Schema() string {
-	return `CREATE TABLE IF NOT EXISTS active_language("guild_id" int8 NOT NULL UNIQUE, "language" varchar(8) NOT NULL, PRIMARY KEY("guild_id"));`
-}
-
 func (c *ActiveLanguage) Get(ctx context.Context, guildId uint64) (language string, e error) {
 	if err := c.QueryRow(ctx, `SELECT "language" from active_language WHERE "guild_id" = $1`, guildId).Scan(&language); err != nil && err != pgx.ErrNoRows {
 		e = err

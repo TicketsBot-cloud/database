@@ -17,17 +17,6 @@ func newGalleryListingTagsTable(pool *pgxpool.Pool) *GalleryListingTagsTable {
 	}
 }
 
-func (t GalleryListingTagsTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS gallery_listing_tags (
-	"listing_id"  INT NOT NULL REFERENCES gallery_listings("id") ON DELETE CASCADE,
-	"tag"         VARCHAR(30) NOT NULL,
-	PRIMARY KEY ("listing_id", "tag")
-);
-CREATE INDEX IF NOT EXISTS gallery_listing_tags_tag_idx ON gallery_listing_tags("tag");
-`
-}
-
 // Set replaces all tags for a listing within a transaction.
 func (t *GalleryListingTagsTable) Set(ctx context.Context, listingId int, tags []string) error {
 	tx, err := t.Begin(ctx)

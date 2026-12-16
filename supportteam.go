@@ -34,18 +34,6 @@ func newSupportTeamTable(db *pgxpool.Pool) *SupportTeamTable {
 	}
 }
 
-func (s SupportTeamTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS support_team(
-	"id" SERIAL NOT NULL UNIQUE,
-	"guild_id" int8 NOT NULL,
-	"name" VARCHAR(32) NOT NULL,
-	"on_call_role_id" int8 DEFAULT NULL UNIQUE,
-	UNIQUE("guild_id", "name"),
-	PRIMARY KEY("id")
-);`
-}
-
 func (s *SupportTeamTable) Exists(ctx context.Context, teamId int, guildId uint64) (exists bool, err error) {
 	query := `SELECT EXISTS(SELECT 1 FROM support_team WHERE "id" = $1 and "guild_id" = $2);`
 	err = s.QueryRow(ctx, query, teamId, guildId).Scan(&exists)

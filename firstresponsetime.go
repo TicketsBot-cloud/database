@@ -20,20 +20,6 @@ func newFirstResponseTime(db *pgxpool.Pool) *FirstResponseTime {
 	}
 }
 
-func (f FirstResponseTime) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS first_response_time(
-	"guild_id" int8 NOT NULL,
-	"ticket_id" int4 NOT NULL,
-	"user_id" int8 NOT NULL,
-	"response_time" interval NOT NULL,
-	FOREIGN KEY("guild_id", "ticket_id") REFERENCES tickets("guild_id", "id"),
-	PRIMARY KEY("guild_id", "ticket_id")
-);
-CREATE INDEX IF NOT EXISTS first_response_time_guild_id ON first_response_time("guild_id");
-`
-}
-
 func (f *FirstResponseTime) HasResponse(ctx context.Context, guildId uint64, ticketId int) (hasResponse bool, e error) {
 	query := `SELECT EXISTS(SELECT 1 FROM first_response_time WHERE "guild_id" = $1 AND "ticket_id" = $2);`
 	if err := f.QueryRow(ctx, query, guildId, ticketId).Scan(&hasResponse); err != nil && err != pgx.ErrNoRows {

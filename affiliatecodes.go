@@ -30,9 +30,6 @@ type AffiliateCode struct {
 }
 
 var (
-	//go:embed sql/affiliate_codes/schema.sql
-	affiliateCodesSchema string
-
 	//go:embed sql/affiliate_codes/create.sql
 	affiliateCodesCreate string
 
@@ -69,10 +66,6 @@ var (
 
 func newAffiliateCodes(db *pgxpool.Pool) *AffiliateCodes {
 	return &AffiliateCodes{db}
-}
-
-func (AffiliateCodes) Schema() string {
-	return affiliateCodesSchema
 }
 
 func (t *AffiliateCodes) Create(ctx context.Context, userId uint64, code, status string, discountBasisPoints int, creditPercentage *int) (AffiliateCode, error) {

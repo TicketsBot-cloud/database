@@ -22,9 +22,6 @@ type CategoryUpdateQueueItem struct {
 }
 
 var (
-	//go:embed sql/category_update_queue/schema.sql
-	categoryUpdateQueueSchema string
-
 	//go:embed sql/category_update_queue/add.sql
 	categoryUpdateQueueAdd string
 
@@ -36,10 +33,6 @@ func newCategoryUpdateQueueTable(db *pgxpool.Pool) *CategoryUpdateQueue {
 	return &CategoryUpdateQueue{
 		db,
 	}
-}
-
-func (CategoryUpdateQueue) Schema() string {
-	return categoryUpdateQueueSchema
 }
 
 func (q *CategoryUpdateQueue) Add(ctx context.Context, guildId uint64, ticketId int, newStatus model.TicketStatus) error {

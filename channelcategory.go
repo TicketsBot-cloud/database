@@ -16,15 +16,6 @@ func newChannelCategory(db *pgxpool.Pool) *ChannelCategory {
 	}
 }
 
-func (c ChannelCategory) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS channel_category(
-	"guild_id" int8 NOT NULL UNIQUE,
-	"category_id" int8 NOT NULL UNIQUE,
-	PRIMARY KEY("guild_id")
-);`
-}
-
 func (c *ChannelCategory) Get(ctx context.Context, guildId uint64) (channelCategory uint64, e error) {
 	if err := c.QueryRow(ctx, `SELECT "category_id" from channel_category WHERE "guild_id" = $1;`, guildId).Scan(&channelCategory); err != nil && err != pgx.ErrNoRows {
 		e = err

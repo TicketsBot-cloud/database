@@ -17,18 +17,6 @@ func newWhitelabelStatuses(db *pgxpool.Pool) *WhitelabelStatuses {
 	}
 }
 
-func (w WhitelabelStatuses) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS whitelabel_statuses(
-	"bot_id" int8 UNIQUE NOT NULL,
-	"status" varchar(255) NOT NULL,
-	"status_type" int2 NOT NULL DEFAULT 2,
-	FOREIGN KEY("bot_id") REFERENCES whitelabel("bot_id") ON DELETE CASCADE ON UPDATE CASCADE,
-	PRIMARY KEY("bot_id")
-);
-`
-}
-
 // Get Returns (status, status_type, exists, error)
 func (w *WhitelabelStatuses) Get(ctx context.Context, botId uint64) (string, int16, bool, error) {
 	query := `SELECT "status", "status_type" FROM whitelabel_statuses WHERE "bot_id" = $1;`

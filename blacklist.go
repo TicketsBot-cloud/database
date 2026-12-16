@@ -15,10 +15,6 @@ func newBlacklist(db *pgxpool.Pool) *Blacklist {
 	}
 }
 
-func (b Blacklist) Schema() string {
-	return `CREATE TABLE IF NOT EXISTS blacklist("guild_id" int8 NOT NULL, "user_id" int8 NOT NULL, PRIMARY KEY("guild_id", "user_id"));`
-}
-
 func (b *Blacklist) IsBlacklisted(ctx context.Context, guildId, userId uint64) (exists bool, e error) {
 	query := `SELECT EXISTS(SELECT 1 FROM blacklist WHERE "guild_id"=$1 AND "user_id"=$2);`
 	if err := b.QueryRow(ctx, query, guildId, userId).Scan(&exists); err != nil {

@@ -16,17 +16,6 @@ func newCustomColours(db *pgxpool.Pool) *CustomColours {
 	}
 }
 
-func (c CustomColours) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS custom_colours(
-	"guild_id" int8 NOT NULL,
-	"colour_id" int2 NOT NULL,
-	"colour_code" int4 NULL,
-	PRIMARY KEY("guild_id", "colour_id")
-);
-ALTER TABLE custom_colours ALTER COLUMN "colour_code" DROP NOT NULL;`
-}
-
 func (c *CustomColours) Get(ctx context.Context, guildId uint64, colourId int16) (colourCode *int, ok bool, e error) {
 	query := `SELECT "colour_code" FROM custom_colours WHERE "guild_id" = $1 AND "colour_id" = $2;`
 

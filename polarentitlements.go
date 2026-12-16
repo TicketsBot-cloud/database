@@ -40,9 +40,6 @@ type PolarEntitlementWithDetails struct {
 }
 
 var (
-	//go:embed sql/polar_entitlements/schema.sql
-	polarEntitlementsSchema string
-
 	//go:embed sql/polar_entitlements/insert.sql
 	polarEntitlementsInsert string
 
@@ -58,10 +55,6 @@ var (
 	//go:embed sql/polar_entitlements/update_status.sql
 	polarEntitlementsUpdateStatus string
 )
-
-func (e PolarEntitlements) Schema() string {
-	return polarEntitlementsSchema
-}
 
 func (e *PolarEntitlements) Insert(ctx context.Context, tx pgx.Tx, polarSubscriptionId string, entitlementId uuid.UUID, userId uint64, polarProductId string, status string) error {
 	_, err := tx.Exec(ctx, polarEntitlementsInsert, polarSubscriptionId, entitlementId, userId, polarProductId, status)

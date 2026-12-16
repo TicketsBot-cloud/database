@@ -17,6 +17,11 @@ type KBSettings struct {
 	HideBranding bool    `json:"hide_branding"`
 }
 
+// KBSettingsTable wraps kb_settings. Databases created before the custom domain
+// feature was removed still have custom_domain, domain_verified and the
+// domain_status family of columns, plus their indexes; nothing reads or writes
+// them. They are deliberately kept, because DROP COLUMN is irreversible and
+// removing them should be its own reviewed migration.
 type KBSettingsTable struct {
 	*pgxpool.Pool
 }
@@ -25,27 +30,6 @@ func newKBSettings(db *pgxpool.Pool) *KBSettingsTable {
 	return &KBSettingsTable{
 		Pool: db,
 	}
-}
-
-// Schema no longer creates the custom domain columns. Databases that already ran
-// an earlier version still have custom_domain, domain_verified and the
-// domain_status family, plus their indexes; nothing reads or writes them.
-//
-// They are deliberately not dropped here. DROP COLUMN is irreversible and this
-// file runs on every service boot, so removing them is a decision to take
-// explicitly rather than a side effect of deploying.
-func (t KBSettingsTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS kb_settings(
-	"guild_id" int8 NOT NULL PRIMARY KEY,
-	"primary_bg" int4 DEFAULT NULL,
-	"card_bg" int4 DEFAULT NULL,
-	"text_colour" int4 DEFAULT NULL,
-	"accent_colour" int4 DEFAULT NULL,
-	"logo_url" text DEFAULT NULL,
-	"hide_branding" bool NOT NULL DEFAULT false
-);
-`
 }
 
 func (t *KBSettingsTable) Get(ctx context.Context, guildId uint64) (KBSettings, bool, error) {

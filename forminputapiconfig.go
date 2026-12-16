@@ -31,28 +31,6 @@ func newFormInputApiConfigTable(db *pgxpool.Pool) *FormInputApiConfigTable {
 	}
 }
 
-func (f FormInputApiConfigTable) Schema() string {
-	return `
-	CREATE TABLE IF NOT EXISTS form_input_api_config(
-		"id" SERIAL NOT NULL UNIQUE,
-		"form_input_id" INT NOT NULL UNIQUE,
-		"endpoint_url" VARCHAR(500) NOT NULL,
-		"method" VARCHAR(10) NOT NULL DEFAULT 'GET',
-		"cache_duration_seconds" INT DEFAULT 300,
-		"no_options_message" VARCHAR(100),
-		"created_at" TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-		"updated_at" TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-		FOREIGN KEY("form_input_id") REFERENCES form_input("id") ON DELETE CASCADE,
-		CHECK(method IN ('GET', 'POST', 'PUT', 'PATCH', 'DELETE')),
-		CHECK(cache_duration_seconds >= 0),
-		PRIMARY KEY("id")
-	);
-	CREATE INDEX IF NOT EXISTS form_input_api_config_form_input_id ON form_input_api_config("form_input_id");
-
-	ALTER TABLE form_input_api_config ADD COLUMN IF NOT EXISTS "body_template" TEXT DEFAULT NULL;
-	`
-}
-
 const formInputApiConfigColumns = `"id", "form_input_id", "endpoint_url", "method", "cache_duration_seconds", "no_options_message", "body_template", "created_at", "updated_at"`
 
 func (f *FormInputApiConfigTable) scanOne(row pgx.Row) (config FormInputApiConfig, ok bool, e error) {

@@ -23,21 +23,6 @@ func newCustomIntegrationSecretsTable(db *pgxpool.Pool) *CustomIntegrationSecret
 	}
 }
 
-func (i CustomIntegrationSecretsTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS custom_integration_secrets(
-	"id" SERIAL NOT NULL UNIQUE,
-	"integration_id" int NOT NULL,
-	"name" VARCHAR(32) NOT NULL,
-	"description" VARCHAR(255) NULL,
-	UNIQUE ("integration_id", "name"),
-	FOREIGN KEY("integration_id") REFERENCES custom_integrations("id") ON DELETE CASCADE,
-	PRIMARY KEY("id")
-);
-CREATE INDEX IF NOT EXISTS custom_integration_secrets_integration_id ON custom_integration_secrets("integration_id");
-`
-}
-
 func (i *CustomIntegrationSecretsTable) GetByIntegration(ctx context.Context, integrationId int) ([]CustomIntegrationSecret, error) {
 	query := `SELECT "id", "integration_id", "name", "description" FROM custom_integration_secrets WHERE "integration_id" = $1;`
 

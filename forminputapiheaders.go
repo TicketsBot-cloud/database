@@ -26,22 +26,6 @@ func newFormInputApiHeaderTable(db *pgxpool.Pool) *FormInputApiHeaderTable {
 	}
 }
 
-func (f FormInputApiHeaderTable) Schema() string {
-	return `
-	CREATE TABLE IF NOT EXISTS form_input_api_headers(
-		"id" SERIAL NOT NULL UNIQUE,
-		"api_config_id" INT NOT NULL,
-		"header_name" VARCHAR(255) NOT NULL,
-		"header_value" TEXT NOT NULL,
-		"is_secret" BOOLEAN DEFAULT FALSE,
-		FOREIGN KEY("api_config_id") REFERENCES form_input_api_config("id") ON DELETE CASCADE,
-		UNIQUE("api_config_id", "header_name"),
-		PRIMARY KEY("id")
-	);
-	CREATE INDEX IF NOT EXISTS form_input_api_headers_api_config_id ON form_input_api_headers("api_config_id");
-	`
-}
-
 func (f *FormInputApiHeaderTable) Get(ctx context.Context, id int) (header FormInputApiHeader, ok bool, e error) {
 	query := `
 	SELECT "id", "api_config_id", "header_name", "header_value", "is_secret"

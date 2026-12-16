@@ -22,21 +22,6 @@ func newCustomIntegrationPlaceholdersTable(db *pgxpool.Pool) *CustomIntegrationP
 	}
 }
 
-func (i CustomIntegrationPlaceholdersTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS custom_integration_placeholders(
-	"id" SERIAL NOT NULL UNIQUE,
-	"integration_id" int NOT NULL,
-	"name" VARCHAR(32) NOT NULL,
-	"json_path" VARCHAR(255) NOT NULL,
-	UNIQUE("integration_id", "name"),
-	FOREIGN KEY("integration_id") REFERENCES custom_integrations("id") ON DELETE CASCADE,
-	PRIMARY KEY("id")
-);
-CREATE INDEX IF NOT EXISTS custom_integration_placeholders_integration_id ON custom_integration_placeholders("integration_id");
-`
-}
-
 func (i *CustomIntegrationPlaceholdersTable) GetByIntegration(ctx context.Context, integrationId int) ([]CustomIntegrationPlaceholder, error) {
 	query := `SELECT "id", "integration_id", "name", "json_path" FROM custom_integration_placeholders WHERE "integration_id" = $1;`
 

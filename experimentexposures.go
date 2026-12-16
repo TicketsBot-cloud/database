@@ -22,19 +22,10 @@ type ExperimentExposure struct {
 	ExposedAt      time.Time `json:"exposed_at"`
 }
 
-type ExperimentExposuresTable struct {
-	*pgxpool.Pool
-}
-
-func newExperimentExposuresTable(db *pgxpool.Pool) *ExperimentExposuresTable {
-	return &ExperimentExposuresTable{
-		db,
-	}
-}
-
-// Schema deliberately declares no primary key. The table is append-only and
-// written in batches from every worker pod, so a BIGSERIAL would add a contended
-// sequence and an index write for a column nothing reads.
+// ExperimentExposuresTable wraps experiment_exposures, which deliberately declares
+// no primary key. The table is append-only and written in batches from every
+// worker pod, so a BIGSERIAL would add a contended sequence and an index write
+// for a column nothing reads.
 //
 // Writers deduplicate to roughly one row per unit per experiment per day, but
 // duplicates are still possible across a deduplication window boundary or if the
@@ -49,19 +40,14 @@ func newExperimentExposuresTable(db *pgxpool.Pool) *ExperimentExposuresTable {
 //	FROM experiment_exposures
 //	WHERE identifier_type = 'guild_id'
 //	GROUP BY identifier, experiment_key, variation_id
-func (e ExperimentExposuresTable) Schema() string {
-	return `
-	CREATE TABLE IF NOT EXISTS experiment_exposures(
-		"experiment_key" VARCHAR(255) NOT NULL,
-		"variation_id" INT NOT NULL,
-		"identifier_type" VARCHAR(64) NOT NULL,
-		"identifier" VARCHAR(64) NOT NULL,
-		"feature_key" VARCHAR(255) NOT NULL DEFAULT '',
-		"exposed_at" TIMESTAMPTZ NOT NULL DEFAULT NOW()
-	);
-	CREATE INDEX IF NOT EXISTS experiment_exposures_experiment_exposed_at ON experiment_exposures("experiment_key", "exposed_at");
-	CREATE INDEX IF NOT EXISTS experiment_exposures_exposed_at ON experiment_exposures("exposed_at");
-	`
+type ExperimentExposuresTable struct {
+	*pgxpool.Pool
+}
+
+func newExperimentExposuresTable(db *pgxpool.Pool) *ExperimentExposuresTable {
+	return &ExperimentExposuresTable{
+		db,
+	}
 }
 
 // InsertBatch appends exposures via COPY. Callers batch to keep the write cost

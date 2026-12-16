@@ -23,19 +23,6 @@ func newFormsTable(db *pgxpool.Pool) *FormsTable {
 	}
 }
 
-func (f FormsTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS forms(
-	"form_id" SERIAL NOT NULL UNIQUE,
-	"guild_id" int8 NOT NULL,
-	"title" VARCHAR(255) NOT NULL,
-    "custom_id" VARCHAR(100) UNIQUE NOT NULL,
-	PRIMARY KEY("form_id")
-);
-CREATE INDEX IF NOT EXISTS forms_guild_id ON forms("guild_id");
-`
-}
-
 func (f *FormsTable) Get(ctx context.Context, formId int) (form Form, ok bool, e error) {
 	query := `SELECT "form_id", "guild_id", "title", "custom_id" FROM forms WHERE "form_id" = $1;`
 

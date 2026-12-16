@@ -30,9 +30,6 @@ func newLegacyPremiumEntitlement(db *pgxpool.Pool) *LegacyPremiumEntitlements {
 }
 
 var (
-	//go:embed sql/legacy_premium_entitlements/schema.sql
-	legacyPremiumEntitlementsSchema string
-
 	//go:embed sql/legacy_premium_entitlements/list_all.sql
 	legacyPremiumEntitlementsListAll string
 
@@ -48,10 +45,6 @@ var (
 	//go:embed sql/legacy_premium_entitlements/delete_entitlement.sql
 	legacyPremiumEntitlementsDelete string
 )
-
-func (e LegacyPremiumEntitlements) Schema() string {
-	return legacyPremiumEntitlementsSchema
-}
 
 func (e *LegacyPremiumEntitlements) ListAll(ctx context.Context, tx pgx.Tx) ([]LegacyPremiumEntitlement, error) {
 	rows, err := tx.Query(ctx, legacyPremiumEntitlementsListAll)

@@ -27,22 +27,6 @@ func newPanelTicketPermissionsTable(db *pgxpool.Pool) *PanelTicketPermissionsTab
 	}
 }
 
-func (c PanelTicketPermissionsTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS panel_ticket_permissions(
-	"panel_id" int8 NOT NULL,
-	"add_reactions" bool NOT NULL DEFAULT false,
-	"send_tts_messages" bool NOT NULL DEFAULT false,
-	"embed_links" bool NOT NULL DEFAULT false,
-	"attach_files" bool NOT NULL DEFAULT false,
-	"use_external_emojis" bool NOT NULL DEFAULT false,
-	"use_external_stickers" bool NOT NULL DEFAULT false,
-	"send_voice_messages" bool NOT NULL DEFAULT false,
-	PRIMARY KEY("panel_id")
-);
-`
-}
-
 func (c *PanelTicketPermissionsTable) Get(ctx context.Context, panelId int) (TicketPermissions, error) {
 	query := `
 SELECT "add_reactions", "send_tts_messages", "embed_links", "attach_files", "use_external_emojis", "use_external_stickers", "send_voice_messages"

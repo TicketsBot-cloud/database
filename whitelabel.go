@@ -35,24 +35,6 @@ func newWhitelabelBotTable(db *pgxpool.Pool) *WhitelabelBotTable {
 	}
 }
 
-func (w WhitelabelBotTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS whitelabel(
-	"user_id" int8 UNIQUE NOT NULL,
-	"bot_id" int8 UNIQUE NOT NULL,
-	"public_key" CHAR(64) NOT NULL,
-	"token" VARCHAR(84) UNIQUE,
-	"token_ciphertext" BYTEA,
-	"token_key_version" SMALLINT,
-	PRIMARY KEY("user_id")
-);
-ALTER TABLE whitelabel ADD COLUMN IF NOT EXISTS "token_ciphertext" BYTEA;
-ALTER TABLE whitelabel ADD COLUMN IF NOT EXISTS "token_key_version" SMALLINT;
-ALTER TABLE whitelabel ALTER COLUMN "token" DROP NOT NULL;
-CREATE INDEX IF NOT EXISTS whitelabel_bot_id ON whitelabel("bot_id");
-`
-}
-
 func (w *WhitelabelBotTable) GetByUserId(ctx context.Context, userId uint64) (WhitelabelBot, error) {
 	query := "SELECT " + whitelabelColumns + ` FROM whitelabel WHERE "user_id" = $1;`
 

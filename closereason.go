@@ -24,19 +24,6 @@ func newCloseReasonTable(db *pgxpool.Pool) *CloseMetadataTable {
 	}
 }
 
-func (c CloseMetadataTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS close_reason(
-	"guild_id" int8 NOT NULL,
-	"ticket_id" int4 NOT NULL,
-	"close_reason" TEXT,
-	"closed_by" int8,
-	FOREIGN KEY("guild_id", "ticket_id") REFERENCES tickets("guild_id", "id"),
-	PRIMARY KEY("guild_id", "ticket_id")
-);
-`
-}
-
 func (c *CloseMetadataTable) Get(ctx context.Context, guildId uint64, ticketId int) (CloseMetadata, bool, error) {
 	query := `
 SELECT "close_reason", "closed_by"

@@ -63,48 +63,6 @@ func newGalleryListingsTable(pool *pgxpool.Pool) *GalleryListingsTable {
 	}
 }
 
-func (t GalleryListingsTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS gallery_listings (
-	"id"                 SERIAL PRIMARY KEY,
-	"submitter_user_id"  INT8 NOT NULL,
-	"source_guild_id"    INT8 NOT NULL,
-	"listing_type"       VARCHAR(20) NOT NULL DEFAULT 'panel',
-	"name"               VARCHAR(100) NOT NULL,
-	"description"        TEXT NOT NULL,
-	"category"           VARCHAR(50) NOT NULL,
-	"status"             VARCHAR(20) NOT NULL DEFAULT 'pending',
-	"review_note"        TEXT,
-	"reviewed_by"        INT8,
-	"reviewed_at"        TIMESTAMPTZ,
-	"import_count"       INT NOT NULL DEFAULT 0,
-	"featured"           BOOL NOT NULL DEFAULT false,
-	"snapshot_data"      JSONB,
-	"title"              VARCHAR(255) NOT NULL DEFAULT '',
-	"content"            TEXT NOT NULL DEFAULT '',
-	"colour"             INT4 NULL,
-	"image_url"          TEXT,
-	"thumbnail_url"      TEXT,
-	"button_style"       INT2 DEFAULT 1,
-	"button_label"       VARCHAR(80) NOT NULL DEFAULT '',
-	"emoji_name"         VARCHAR(32),
-	"welcome_message"    JSONB,
-	"created_at"         TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-	"updated_at"         TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-ALTER TABLE gallery_listings ALTER COLUMN "colour" DROP NOT NULL;
-ALTER TABLE gallery_listings ALTER COLUMN "colour" DROP DEFAULT;
-CREATE INDEX IF NOT EXISTS gallery_listings_status_idx ON gallery_listings("status");
-CREATE INDEX IF NOT EXISTS gallery_listings_category_idx ON gallery_listings("category");
-CREATE INDEX IF NOT EXISTS gallery_listings_listing_type_idx ON gallery_listings("listing_type");
-CREATE INDEX IF NOT EXISTS gallery_listings_submitter_user_id_idx ON gallery_listings("submitter_user_id");
-CREATE INDEX IF NOT EXISTS gallery_listings_source_guild_id_idx ON gallery_listings("source_guild_id");
-CREATE INDEX IF NOT EXISTS gallery_listings_featured_idx ON gallery_listings("featured") WHERE "featured" = true;
-CREATE INDEX IF NOT EXISTS gallery_listings_import_count_idx ON gallery_listings("import_count" DESC);
-CREATE INDEX IF NOT EXISTS gallery_listings_created_at_idx ON gallery_listings("created_at" DESC);
-`
-}
-
 func (l *GalleryListing) fieldPtrs() []interface{} {
 	return []interface{}{
 		&l.Id,

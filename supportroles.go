@@ -16,16 +16,6 @@ func newSupportTeamRolesTable(db *pgxpool.Pool) *SupportTeamRolesTable {
 	}
 }
 
-func (s SupportTeamRolesTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS support_team_roles(
-	"team_id" int NOT NULL,
-	"role_id" int8 NOT NULL,
-	FOREIGN KEY("team_id") REFERENCES support_team("id") ON DELETE CASCADE ON UPDATE CASCADE,
-	PRIMARY KEY("team_id", "role_id")
-);`
-}
-
 func (s *SupportTeamRolesTable) Get(ctx context.Context, teamId int) (roles []uint64, e error) {
 	rows, err := s.Query(ctx, `SELECT "role_id" from support_team_roles WHERE "team_id" = $1;`, teamId)
 	if err != nil {

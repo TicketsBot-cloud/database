@@ -21,18 +21,6 @@ type WhitelabelError struct {
 	Time    time.Time `json:"time"`
 }
 
-func (w WhitelabelErrors) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS whitelabel_errors(
-	"error_id" serial,
-	"user_id" int8 NOT NULL,
-	"error" varchar(255) NOT NULL,
-	"error_time" timestamptz NOT NULL,
-	PRIMARY KEY("error_id")
-);
-`
-}
-
 func (w *WhitelabelErrors) GetRecent(ctx context.Context, userId uint64, limit int) (errors []WhitelabelError, e error) {
 	query := `SELECT "error", "error_time" FROM whitelabel_errors WHERE "user_id" = $1 ORDER BY "error_id" DESC LIMIT $2;`
 

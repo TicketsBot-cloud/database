@@ -17,17 +17,6 @@ func newPanelHereMention(db *pgxpool.Pool) *PanelHereMention {
 	}
 }
 
-func (p PanelHereMention) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS panel_here_mentions(
-	"panel_id" int NOT NULL,
-	"should_mention_here" bool NOT NULL,
-	FOREIGN KEY("panel_id") REFERENCES panels("panel_id") ON DELETE CASCADE ON UPDATE CASCADE,
-	PRIMARY KEY("panel_id")
-);
-`
-}
-
 func (p *PanelHereMention) ShouldMentionHere(ctx context.Context, panelId int) (shouldMention bool, e error) {
 	query := `SELECT "should_mention_here" from panel_here_mentions WHERE "panel_id"=$1;`
 

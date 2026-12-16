@@ -26,25 +26,6 @@ func newFormInputOptionTable(db *pgxpool.Pool) *FormInputOptionTable {
 	}
 }
 
-func (f FormInputOptionTable) Schema() string {
-	return `
-	CREATE TABLE IF NOT EXISTS form_input_option(
-	"id" SERIAL NOT NULL UNIQUE,
-	"form_input_id" int NOT NULL,
-	"position" int NOT NULL,
-	"label" VARCHAR(100) NOT NULL,
-	"description" VARCHAR(255) NULL,
-	"value" VARCHAR(100) NOT NULL,
-	FOREIGN KEY("form_input_id") REFERENCES form_input("id") ON DELETE CASCADE,
-	UNIQUE("form_input_id", "position") DEFERRABLE INITIALLY DEFERRED,
-	CHECK(position >= 1),
-	CHECK(position <= 25),
-	PRIMARY KEY("id")
-	);
-	CREATE INDEX IF NOT EXISTS form_input_option_form_input_id ON form_input_options("form_input_id");
-	`
-}
-
 func (f *FormInputOptionTable) GetOptions(ctx context.Context, formInputId int) (options []FormInputOption, e error) {
 	rows, err := f.Query(ctx, `SELECT id, form_input_id, position, label, description, value FROM form_input_option WHERE form_input_id=$1 ORDER BY position ASC`, formInputId)
 	if err != nil {

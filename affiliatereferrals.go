@@ -35,9 +35,6 @@ type AffiliateReferral struct {
 }
 
 var (
-	//go:embed sql/affiliate_referrals/schema.sql
-	affiliateReferralsSchema string
-
 	//go:embed sql/affiliate_referrals/create.sql
 	affiliateReferralsCreate string
 
@@ -86,10 +83,6 @@ var (
 
 func newAffiliateReferrals(db *pgxpool.Pool) *AffiliateReferrals {
 	return &AffiliateReferrals{db}
-}
-
-func (AffiliateReferrals) Schema() string {
-	return affiliateReferralsSchema
 }
 
 func (t *AffiliateReferrals) scanRow(row pgx.Row) (*AffiliateReferral, error) {

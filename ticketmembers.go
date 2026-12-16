@@ -17,20 +17,6 @@ func newTicketMembers(db *pgxpool.Pool) *TicketMembers {
 	}
 }
 
-func (m TicketMembers) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS ticket_members(
-	"guild_id" int8 NOT NULL,
-	"ticket_id" int4 NOT NULL,
-	"user_id" int8 NOT NULL,
-	FOREIGN KEY("guild_id", "ticket_id") REFERENCES tickets("guild_id", "id"),
-	PRIMARY KEY("guild_id", "ticket_id", "user_id")
-);
-
-CREATE INDEX IF NOT EXISTS ticket_members_guild_ticket ON ticket_members("guild_id", "ticket_id");
-`
-}
-
 func (m *TicketMembers) Get(ctx context.Context, guildId uint64, ticketId int) (members []uint64, e error) {
 	query := `SELECT "user_id" FROM ticket_members WHERE "guild_id" = $1 AND "ticket_id" = $2;`
 	rows, err := m.Query(ctx, query, guildId, ticketId)

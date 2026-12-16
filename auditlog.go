@@ -248,31 +248,6 @@ func newAuditLogTable(pool *pgxpool.Pool) *AuditLogTable {
 	}
 }
 
-func (t AuditLogTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS audit_logs (
-	"id"            BIGSERIAL       PRIMARY KEY,
-	"category"      INT2            NOT NULL,
-	"guild_id"      INT8            DEFAULT NULL,
-	"user_id"       INT8            NOT NULL,
-	"action_type"   INT2            NOT NULL,
-	"resource_type" INT2            NOT NULL,
-	"resource_id"   TEXT            DEFAULT NULL,
-	"old_data"      JSONB           DEFAULT NULL,
-	"new_data"      JSONB           DEFAULT NULL,
-	"metadata"      JSONB           DEFAULT NULL,
-	"created_at"    TIMESTAMPTZ     NOT NULL DEFAULT NOW()
-);
-ALTER TABLE audit_logs ADD COLUMN IF NOT EXISTS "category" INT2;
-CREATE INDEX IF NOT EXISTS audit_logs_category_created_at_idx ON audit_logs("category", "created_at" DESC);
-CREATE INDEX IF NOT EXISTS audit_logs_guild_id_created_at_idx ON audit_logs("guild_id", "created_at" DESC);
-CREATE INDEX IF NOT EXISTS audit_logs_user_id_idx ON audit_logs("user_id");
-CREATE INDEX IF NOT EXISTS audit_logs_action_type_idx ON audit_logs("action_type");
-CREATE INDEX IF NOT EXISTS audit_logs_resource_type_idx ON audit_logs("resource_type");
-CREATE INDEX IF NOT EXISTS audit_logs_created_at_idx ON audit_logs("created_at" DESC);
-`
-}
-
 func (t *AuditLogTable) Insert(ctx context.Context, entry AuditLogEntry) error {
 	query := `
 INSERT INTO audit_logs ("category", "guild_id", "user_id", "action_type", "resource_type", "resource_id", "old_data", "new_data", "metadata")

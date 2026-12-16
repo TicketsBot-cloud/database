@@ -23,9 +23,6 @@ type EmailVerificationCode struct {
 }
 
 var (
-	//go:embed sql/email_verification_codes/schema.sql
-	emailVerificationCodesSchema string
-
 	//go:embed sql/email_verification_codes/upsert.sql
 	emailVerificationCodesUpsert string
 
@@ -41,10 +38,6 @@ var (
 
 func newEmailVerificationCodes(db *pgxpool.Pool) *EmailVerificationCodes {
 	return &EmailVerificationCodes{db}
-}
-
-func (EmailVerificationCodes) Schema() string {
-	return emailVerificationCodesSchema
 }
 
 func (t *EmailVerificationCodes) Upsert(ctx context.Context, userId uint64, code string, expiresAt time.Time) error {

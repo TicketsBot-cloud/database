@@ -8,48 +8,48 @@ import (
 )
 
 type Panel struct {
-	PanelId                        int     `json:"panel_id"`
-	MessageId                      uint64  `json:"message_id,string"`
-	ChannelId                      uint64  `json:"channel_id,string"`
-	GuildId                        uint64  `json:"guild_id,string"`
-	Title                          string  `json:"title"`
-	Content                        string  `json:"content"`
-	Colour                         *int32  `json:"colour"`
-	TargetCategory                 uint64  `json:"category_id,string"`
-	EmojiName                      *string `json:"emoji_name"`
-	EmojiId                        *uint64 `json:"emoji_id,string"`
-	EmojiAnimated                  bool    `json:"emoji_animated"`
-	WelcomeMessageEmbed            *int    `json:"welcome_message_embed"`
-	WithDefaultTeam                bool    `json:"default_team"`
-	CustomId                       string  `json:"custom_id"`
-	ImageUrl                       *string `json:"image_url,omitempty"`
-	ThumbnailUrl                   *string `json:"thumbnail_url,omitempty"`
-	ButtonStyle                    int     `json:"button_style,string"`
-	ButtonLabel                    string  `json:"button_label"`
-	FormId                         *int    `json:"form_id"`
-	NamingScheme                   *string `json:"naming_scheme"`
-	ForceDisabled                  bool    `json:"force_disabled"`
-	Disabled                       bool    `json:"disabled"`
-	ExitSurveyFormId               *int    `json:"exit_survey_form_id"`
-	PendingCategory                *uint64 `json:"pending_category,string"`
-	MentionBehaviour               string  `json:"mention_behaviour"`
-	TranscriptChannelId            *uint64 `json:"transcript_channel_id,string,omitempty"`
-	UseThreads                     bool    `json:"use_threads"`
-	TicketNotificationChannel      *uint64 `json:"ticket_notification_channel,string,omitempty"`
-	CooldownSeconds                int     `json:"cooldown_seconds"`
-	TicketLimit                    *uint8  `json:"ticket_limit,omitempty"`
-	HideCloseButton                bool    `json:"hide_close_button"`
-	HideCloseWithReasonButton      bool    `json:"hide_close_with_reason_button"`
-	HideClaimButton                bool    `json:"hide_claim_button"`
-	ShowInOpenCommand              bool    `json:"show_in_open_command"`
-	StoreTranscripts               bool    `json:"store_transcripts"`
-	OverflowEnabled                bool    `json:"overflow_enabled"`
-	OverflowCategoryId             *uint64 `json:"overflow_category_id,string"`
-	UsersCanClose                  bool    `json:"users_can_close"`
-	CloseConfirmation              bool    `json:"close_confirmation"`
-	FeedbackEnabled                bool    `json:"feedback_enabled"`
-	SupportCanView                 bool    `json:"support_can_view"`
-	SupportCanType                 bool    `json:"support_can_type"`
+	PanelId                   int     `json:"panel_id"`
+	MessageId                 uint64  `json:"message_id,string"`
+	ChannelId                 uint64  `json:"channel_id,string"`
+	GuildId                   uint64  `json:"guild_id,string"`
+	Title                     string  `json:"title"`
+	Content                   string  `json:"content"`
+	Colour                    *int32  `json:"colour"`
+	TargetCategory            uint64  `json:"category_id,string"`
+	EmojiName                 *string `json:"emoji_name"`
+	EmojiId                   *uint64 `json:"emoji_id,string"`
+	EmojiAnimated             bool    `json:"emoji_animated"`
+	WelcomeMessageEmbed       *int    `json:"welcome_message_embed"`
+	WithDefaultTeam           bool    `json:"default_team"`
+	CustomId                  string  `json:"custom_id"`
+	ImageUrl                  *string `json:"image_url,omitempty"`
+	ThumbnailUrl              *string `json:"thumbnail_url,omitempty"`
+	ButtonStyle               int     `json:"button_style,string"`
+	ButtonLabel               string  `json:"button_label"`
+	FormId                    *int    `json:"form_id"`
+	NamingScheme              *string `json:"naming_scheme"`
+	ForceDisabled             bool    `json:"force_disabled"`
+	Disabled                  bool    `json:"disabled"`
+	ExitSurveyFormId          *int    `json:"exit_survey_form_id"`
+	PendingCategory           *uint64 `json:"pending_category,string"`
+	MentionBehaviour          string  `json:"mention_behaviour"`
+	TranscriptChannelId       *uint64 `json:"transcript_channel_id,string,omitempty"`
+	UseThreads                bool    `json:"use_threads"`
+	TicketNotificationChannel *uint64 `json:"ticket_notification_channel,string,omitempty"`
+	CooldownSeconds           int     `json:"cooldown_seconds"`
+	TicketLimit               *uint8  `json:"ticket_limit,omitempty"`
+	HideCloseButton           bool    `json:"hide_close_button"`
+	HideCloseWithReasonButton bool    `json:"hide_close_with_reason_button"`
+	HideClaimButton           bool    `json:"hide_claim_button"`
+	ShowInOpenCommand         bool    `json:"show_in_open_command"`
+	StoreTranscripts          bool    `json:"store_transcripts"`
+	OverflowEnabled           bool    `json:"overflow_enabled"`
+	OverflowCategoryId        *uint64 `json:"overflow_category_id,string"`
+	UsersCanClose             bool    `json:"users_can_close"`
+	CloseConfirmation         bool    `json:"close_confirmation"`
+	FeedbackEnabled           bool    `json:"feedback_enabled"`
+	SupportCanView            bool    `json:"support_can_view"`
+	SupportCanType            bool    `json:"support_can_type"`
 }
 
 type PanelWithWelcomeMessage struct {
@@ -65,65 +65,6 @@ func newPanelTable(db *pgxpool.Pool) *PanelTable {
 	return &PanelTable{
 		db,
 	}
-}
-
-// TODO: Make custom_id unique
-func (p PanelTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS panels(
-	"panel_id" SERIAL NOT NULL UNIQUE,
-	"message_id" int8 NOT NULL UNIQUE,
-	"channel_id" int8 NOT NULL,
-	"guild_id" int8 NOT NULL,
-	"title" varchar(255) NOT NULL,
-	"content" text NOT NULL,
-	"colour" int4 NULL,
-	"target_category" int8 NOT NULL,
-	"emoji_name" varchar(32) DEFAULT NULL,
-	"emoji_id" int8 DEFAULT NULL,
-	"emoji_animated" bool NOT NULL DEFAULT false,
-	"welcome_message" int NULL,
-	"default_team" bool NOT NULL,
-	"custom_id" varchar(100) NOT NULL,
-	"image_url" varchar(255),
-	"thumbnail_url" varchar(255),
-	"button_style" int2 DEFAULT 1,
-	"button_label" varchar(80) NOT NULL,
-	"form_id" int DEFAULT NULL,
-	"naming_scheme" varchar(100) DEFAULT NULL,
-	"force_disabled" bool NOT NULL DEFAULT false,
-	"disabled" bool NOT NULL DEFAULT false,
-	"exit_survey_form_id" int DEFAULT NULL,
-	"pending_category" int8 DEFAULT NULL,
-	"mention_behaviour" varchar(20) NOT NULL DEFAULT 'none',
-	"transcript_channel_id" int8 DEFAULT NULL,
-	"use_threads" bool NOT NULL DEFAULT false,
-	"ticket_notification_channel" int8 DEFAULT NULL,
-	"cooldown_seconds" int NOT NULL DEFAULT 0,
-	"ticket_limit" int2 DEFAULT NULL,
-	"hide_close_button" bool NOT NULL DEFAULT false,
-	"hide_close_with_reason_button" bool NOT NULL DEFAULT false,
-	"hide_claim_button" bool NOT NULL DEFAULT false,
-	"show_in_open_command" bool NOT NULL DEFAULT false,
-	"store_transcripts" bool NOT NULL DEFAULT true,
-	"overflow_enabled" bool NOT NULL DEFAULT false,
-	"overflow_category_id" int8 DEFAULT NULL,
-	"users_can_close" bool NOT NULL DEFAULT true,
-	"close_confirmation" bool NOT NULL DEFAULT true,
-	"feedback_enabled" bool NOT NULL DEFAULT false,
-	"support_can_view" bool NOT NULL DEFAULT true,
-	"support_can_type" bool NOT NULL DEFAULT false,
-	FOREIGN KEY ("welcome_message") REFERENCES embeds("id") ON DELETE SET NULL,
-	FOREIGN KEY ("form_id") REFERENCES forms("form_id"),
-	FOREIGN KEY ("exit_survey_form_id") REFERENCES forms("form_id"),
-	PRIMARY KEY("panel_id")
-);
-ALTER TABLE panels ALTER COLUMN "colour" DROP NOT NULL;
-CREATE INDEX IF NOT EXISTS panels_guild_id ON panels("guild_id");
-CREATE INDEX IF NOT EXISTS panels_message_id ON panels("message_id");
-CREATE INDEX IF NOT EXISTS panels_form_id ON panels("form_id");
-CREATE INDEX IF NOT EXISTS panels_guild_id_form_id ON panels("guild_id", "form_id");
-CREATE INDEX IF NOT EXISTS panels_custom_id ON panels("custom_id");`
 }
 
 func (p *PanelTable) Get(ctx context.Context, messageId uint64) (panel Panel, e error) {

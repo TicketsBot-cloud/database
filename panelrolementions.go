@@ -16,18 +16,6 @@ func newPanelRoleMentions(db *pgxpool.Pool) *PanelRoleMentions {
 	}
 }
 
-func (p PanelRoleMentions) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS panel_role_mentions(
-	"panel_id" int NOT NULL,
-	"role_id" int8 NOT NULL,
-	FOREIGN KEY("panel_id") REFERENCES panels("panel_id") ON DELETE CASCADE ON UPDATE CASCADE,
-	PRIMARY KEY("panel_id", "role_id")
-);
-CREATE INDEX IF NOT EXISTS panel_role_mentions_panel_id ON panel_role_mentions("panel_id");
-`
-}
-
 func (p *PanelRoleMentions) GetRoles(ctx context.Context, panelId int) (roles []uint64, e error) {
 	query := `SELECT "role_id" from panel_role_mentions WHERE "panel_id"=$1;`
 

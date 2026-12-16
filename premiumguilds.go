@@ -17,15 +17,6 @@ func newPremiumGuilds(db *pgxpool.Pool) *PremiumGuilds {
 	}
 }
 
-func (p PremiumGuilds) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS premium_guilds(
-	"guild_id" int8 NOT NULL UNIQUE,
-	"expiry" timestamp NOT NULL,
-	PRIMARY KEY("guild_id")
-);`
-}
-
 func (p *PremiumGuilds) IsPremium(ctx context.Context, guildId uint64) (bool, error) {
 	expiry, err := p.GetExpiry(ctx, guildId)
 	if err != nil {

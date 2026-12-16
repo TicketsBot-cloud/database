@@ -25,20 +25,6 @@ func newCloseRequestTable(db *pgxpool.Pool) *CloseRequestTable {
 	}
 }
 
-func (c CloseRequestTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS close_request(
-	"guild_id" int8 NOT NULL,
-	"ticket_id" int4 NOT NULL,
-	"user_id" int8 NOT NULL,
-	"close_at" timestamptz,
-	"close_reason" VARCHAR(255),
-	FOREIGN KEY("guild_id", "ticket_id") REFERENCES tickets("guild_id", "id"),
-	PRIMARY KEY("guild_id", "ticket_id")
-);
-`
-}
-
 func (c *CloseRequestTable) Get(ctx context.Context, guildId uint64, ticketId int) (CloseRequest, bool, error) {
 	query := `
 SELECT "guild_id", "ticket_id", "user_id", "close_at", "close_reason"

@@ -23,15 +23,6 @@ func newGlobalBlacklist(db *pgxpool.Pool) *GlobalBlacklist {
 	}
 }
 
-func (b GlobalBlacklist) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS global_blacklist(
-	"user_id" int8 NOT NULL UNIQUE,
-	PRIMARY KEY("user_id")
-);
-`
-}
-
 func (b *GlobalBlacklist) IsBlacklisted(ctx context.Context, userId uint64) (blacklisted bool, err error) {
 	query := `
 SELECT EXISTS(

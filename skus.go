@@ -25,9 +25,6 @@ type SkuWithDetails struct {
 }
 
 var (
-	//go:embed sql/skus/schema.sql
-	skusSchema string
-
 	//go:embed sql/skus/get.sql
 	skusGet string
 
@@ -48,10 +45,6 @@ func newSkusTable(db *pgxpool.Pool) *Skus {
 	return &Skus{
 		db,
 	}
-}
-
-func (Skus) Schema() string {
-	return skusSchema
 }
 
 // ListAll returns all SKUs with their subscription and multi-server details.

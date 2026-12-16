@@ -17,16 +17,6 @@ func newPanelKBCategories(db *pgxpool.Pool) *PanelKBCategoriesTable {
 	}
 }
 
-func (t PanelKBCategoriesTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS panel_kb_categories(
-	"panel_id" int4 NOT NULL,
-	"category_id" int4 NOT NULL,
-	PRIMARY KEY("panel_id", "category_id")
-);
-`
-}
-
 func (t *PanelKBCategoriesTable) GetByPanel(ctx context.Context, panelId int) ([]int, error) {
 	query := `SELECT "category_id" FROM panel_kb_categories WHERE "panel_id" = $1;`
 

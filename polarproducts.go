@@ -36,9 +36,6 @@ type PolarProduct struct {
 }
 
 var (
-	//go:embed sql/polar_products/schema.sql
-	polarProductsSchema string
-
 	//go:embed sql/polar_products/list_all.sql
 	polarProductsListAll string
 
@@ -54,10 +51,6 @@ var (
 	//go:embed sql/polar_products/delete.sql
 	polarProductsDelete string
 )
-
-func (t PolarProducts) Schema() string {
-	return polarProductsSchema
-}
 
 func scanPolarProduct(row pgx.Row) (PolarProduct, error) {
 	var p PolarProduct

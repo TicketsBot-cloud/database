@@ -26,16 +26,6 @@ func newGuildMetadataTable(db *pgxpool.Pool) *GuildMetadataTable {
 	}
 }
 
-func (s GuildMetadataTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS guild_metadata(
-	"guild_id" int8 NOT NULL,
-	"on_call_role" int8 DEFAULT NULL,
-	PRIMARY KEY("guild_id")
-);
-`
-}
-
 func (s *GuildMetadataTable) Get(ctx context.Context, guildId uint64) (GuildMetadata, error) {
 	query := `
 SELECT

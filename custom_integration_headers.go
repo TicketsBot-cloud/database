@@ -23,21 +23,6 @@ func newCustomIntegrationHeadersTable(db *pgxpool.Pool) *CustomIntegrationHeader
 	}
 }
 
-func (i CustomIntegrationHeadersTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS custom_integration_headers(
-	"id" SERIAL NOT NULL UNIQUE,
-	"integration_id" int NOT NULL,
-	"name" VARCHAR(32) NOT NULL,
-	"value" VARCHAR(255) NOT NULL,
-	UNIQUE("integration_id", "name"),
-	FOREIGN KEY("integration_id") REFERENCES custom_integrations("id") ON DELETE CASCADE,
-	PRIMARY KEY("id")
-);
-CREATE INDEX IF NOT EXISTS custom_integration_headers_integration_id ON custom_integration_headers("integration_id");
-`
-}
-
 func (i *CustomIntegrationHeadersTable) GetByIntegration(ctx context.Context, integrationId int) ([]CustomIntegrationHeader, error) {
 	query := `SELECT "id", "integration_id", "name", "value" FROM custom_integration_headers WHERE "integration_id" = $1;`
 

@@ -1,0 +1,14 @@
+.git
+.github
+.idea
+*.iml
+uml
+export
+*.md
+go.work
+go.work.sum
+Dockerfile
+.dockerignore
+.env*
+*.pem
+*.key

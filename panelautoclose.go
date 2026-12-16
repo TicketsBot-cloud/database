@@ -23,19 +23,6 @@ func newPanelAutoCloseTable(db *pgxpool.Pool) *PanelAutoCloseTable {
 	return &PanelAutoCloseTable{db}
 }
 
-func (PanelAutoCloseTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS panel_auto_close(
-	"panel_id" int NOT NULL,
-	"enabled" bool NOT NULL DEFAULT false,
-	"since_open_with_no_response" interval,
-	"since_last_message" interval,
-	"on_user_leave" bool,
-	FOREIGN KEY("panel_id") REFERENCES panels("panel_id") ON DELETE CASCADE,
-	PRIMARY KEY("panel_id")
-);`
-}
-
 func (t *PanelAutoCloseTable) Get(ctx context.Context, panelId int) (settings PanelAutoCloseSettings, e error) {
 	query := `SELECT "enabled", "since_open_with_no_response", "since_last_message", "on_user_leave" FROM panel_auto_close WHERE "panel_id" = $1;`
 	if err := t.QueryRow(ctx, query, panelId).Scan(&settings.Enabled, &settings.SinceOpenWithNoResponse, &settings.SinceLastMessage, &settings.OnUserLeave); err != nil && err != pgx.ErrNoRows {

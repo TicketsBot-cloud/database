@@ -16,16 +16,6 @@ func newOnCall(db *pgxpool.Pool) *OnCall {
 	}
 }
 
-func (b OnCall) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS on_call(
-	"guild_id" int8 NOT NULL,
-	"user_id" int8 NOT NULL,
-	"is_on_call" bool NOT NULL,
-	PRIMARY KEY("guild_id", "user_id")
-);`
-}
-
 func (b *OnCall) IsOnCall(ctx context.Context, guildId, userId uint64) (bool, error) {
 	query := `SELECT "is_on_call" FROM on_call WHERE "guild_id" = $1 AND "user_id" = $2;`
 

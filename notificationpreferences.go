@@ -22,9 +22,6 @@ type NotificationPreference struct {
 }
 
 var (
-	//go:embed sql/notification_preferences/schema.sql
-	notificationPreferencesSchema string
-
 	//go:embed sql/notification_preferences/get_by_user_id.sql
 	notificationPreferencesGetByUserId string
 
@@ -37,10 +34,6 @@ var (
 
 func newNotificationPreferencesTable(pool *pgxpool.Pool) *NotificationPreferencesTable {
 	return &NotificationPreferencesTable{pool}
-}
-
-func (NotificationPreferencesTable) Schema() string {
-	return notificationPreferencesSchema
 }
 
 func (t *NotificationPreferencesTable) GetByUserId(ctx context.Context, userId uint64) ([]NotificationPreference, error) {

@@ -41,19 +41,6 @@ func newPremiumKeys(db *pgxpool.Pool) *PremiumKeys {
 	}
 }
 
-func (k PremiumKeys) Schema() string {
-	return `
-CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
-CREATE TABLE IF NOT EXISTS premium_keys(
-	"key" uuid NOT NULL UNIQUE,
-	"length" interval NOT NULL,
-	"sku_id" UUID NOT NULL,
-	"generated_at" TIMESTAMPTZ NOT NULL,
-	PRIMARY KEY("key"),
-	FOREIGN KEY("sku_id") REFERENCES skus("id")
-);`
-}
-
 func (k *PremiumKeys) Create(ctx context.Context, key uuid.UUID, length time.Duration, skuId uuid.UUID) (err error) {
 	_, err = k.Exec(ctx, `INSERT INTO premium_keys("key", "length", "sku_id", "generated_at") VALUES($1, $2, $3, NOW());`, key, length, skuId)
 	return

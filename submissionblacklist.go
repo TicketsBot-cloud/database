@@ -49,18 +49,6 @@ func newSubmissionBlacklist(db *pgxpool.Pool) *SubmissionBlacklist {
 	}
 }
 
-func (b SubmissionBlacklist) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS submission_blacklist(
-	"feature" TEXT NOT NULL,
-	"target_type" TEXT NOT NULL,
-	"target_id" int8 NOT NULL,
-	"reason" TEXT,
-	PRIMARY KEY("feature", "target_type", "target_id")
-);
-`
-}
-
 func (b *SubmissionBlacklist) IsBlacklisted(ctx context.Context, feature SubmissionFeature, userId, guildId uint64) (bool, SubmissionTargetType, error) {
 	query := `
 SELECT "target_type" FROM submission_blacklist

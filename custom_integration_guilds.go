@@ -15,18 +15,6 @@ func newCustomIntegrationGuildsTable(db *pgxpool.Pool) *CustomIntegrationGuildsT
 	}
 }
 
-func (i CustomIntegrationGuildsTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS custom_integration_guilds(
-	"integration_id" int NOT NULL,
-	"guild_id" int8 NOT NULL,
-	FOREIGN KEY("integration_id") REFERENCES custom_integrations("id") ON DELETE CASCADE,
-	PRIMARY KEY("integration_id", "guild_id")
-);
-CREATE INDEX IF NOT EXISTS custom_integration_guilds_guild_id ON custom_integration_guilds("guild_id");
-`
-}
-
 func (i *CustomIntegrationGuildsTable) GetGuildIntegrations(ctx context.Context, guildId uint64) ([]CustomIntegration, error) {
 	query := `
 SELECT integrations.id, integrations.owner_id, integrations.webhook_url, integrations.http_method, integrations.name, integrations.description, integrations.image_url, integrations.privacy_policy_url, integrations.public, integrations.approved

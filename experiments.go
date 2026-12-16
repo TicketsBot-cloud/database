@@ -22,18 +22,6 @@ func newExperimentTable(db *pgxpool.Pool) *ExperimentTable {
 	}
 }
 
-func (e ExperimentTable) Schema() string {
-	return `
-	CREATE TABLE IF NOT EXISTS experiments(
-		"id" SERIAL NOT NULL UNIQUE,
-		"name" VARCHAR(255) NOT NULL,
-		"rollout_percentage" INT NOT NULL,
-		PRIMARY KEY("id")
-	);
-	CREATE UNIQUE INDEX IF NOT EXISTS experiments_name ON experiments("name");
-	`
-}
-
 func (e *ExperimentTable) GetAll(ctx context.Context) (experiments []Experiment, err error) {
 	query := `SELECT "id", "name", "rollout_percentage" FROM experiments;`
 

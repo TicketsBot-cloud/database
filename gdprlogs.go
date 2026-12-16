@@ -25,18 +25,6 @@ func newGDPRLogs(db *pgxpool.Pool) *GDPRLogsTable {
 	}
 }
 
-func (s GDPRLogsTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS gdpr_logs (
-	id SERIAL PRIMARY KEY,
-	requester VARCHAR(256) NOT NULL,
-	request_type VARCHAR(256) NOT NULL,
-	request_date TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-	status TEXT NOT NULL
-);
-`
-}
-
 func (s *GDPRLogsTable) InsertLog(requester string, requestType string, status string) (int, error) {
 	query := `INSERT INTO gdpr_logs (requester, request_type, status) VALUES ($1, $2, $3) RETURNING id;`
 

@@ -25,10 +25,6 @@ func newServerBlacklist(db *pgxpool.Pool) *ServerBlacklist {
 	}
 }
 
-func (b ServerBlacklist) Schema() string {
-	return `CREATE TABLE IF NOT EXISTS server_blacklist("guild_id" int8 NOT NULL UNIQUE, PRIMARY KEY("guild_id"));`
-}
-
 func (b *ServerBlacklist) IsBlacklisted(ctx context.Context, guildId uint64) (bool, *string, error) {
 	query := `SELECT "reason" FROM server_blacklist WHERE "guild_id" = $1;`
 
@@ -123,4 +119,3 @@ func (b *ServerBlacklist) ListAllEntries(ctx context.Context) ([]ServerBlacklist
 	}
 	return entries, rows.Err()
 }
-

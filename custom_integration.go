@@ -46,30 +46,6 @@ func newCustomIntegrationTable(db *pgxpool.Pool) *CustomIntegrationTable {
 	}
 }
 
-func (i CustomIntegrationTable) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS custom_integrations(
-	"id" SERIAL NOT NULL UNIQUE,
-	"owner_id" int8 NOT NULL,
-	"webhook_url" VARCHAR(255) NOT NULL,
-	"validation_url" VARCHAR(255) NULL,
-    "http_method" VARCHAR(4) NOT NULL,
-	"name" VARCHAR(32) NOT NULL,
-	"description" VARCHAR(255) NOT NULL,
-	"image_url" VARCHAR(255) NULL,
-	"privacy_policy_url" VARCHAR(255) NULL,
-	"public" BOOL NOT NULL DEFAULT 'f',
-	"approved" BOOL NOT NULL DEFAULT 'f',
-	PRIMARY KEY("id")
-);
-CREATE INDEX IF NOT EXISTS custom_integrations_owner_id ON custom_integrations("owner_id");
-
-ALTER TABLE custom_integrations ADD COLUMN IF NOT EXISTS "rejection_reason" TEXT DEFAULT NULL;
-ALTER TABLE custom_integrations ADD COLUMN IF NOT EXISTS "reviewed_by" int8 DEFAULT NULL;
-ALTER TABLE custom_integrations ADD COLUMN IF NOT EXISTS "reviewed_at" TIMESTAMP DEFAULT NULL;
-`
-}
-
 func (i *CustomIntegrationTable) Get(ctx context.Context, id int) (CustomIntegration, bool, error) {
 	query := `SELECT "id", "owner_id", "webhook_url", "validation_url", "http_method", "name", "description", "image_url", "privacy_policy_url", "public", "approved", "rejection_reason", "reviewed_by", "reviewed_at" FROM custom_integrations WHERE "id" = $1;`
 

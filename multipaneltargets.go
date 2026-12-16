@@ -24,25 +24,6 @@ type PanelWithCustomization struct {
 	CustomEmojiId   *uint64 `json:"custom_emoji_id,string"`
 }
 
-func (p MultiPanelTargets) Schema() string {
-	return `
-CREATE TABLE IF NOT EXISTS multi_panel_targets(
-	"multi_panel_id" int4 NOT NULL,
-	"panel_id" int NOT NULL,
-	"position" int NOT NULL DEFAULT 0,
-	"custom_label" VARCHAR(80),
-	"description" VARCHAR(100),
-	"custom_emoji_name" VARCHAR(32),
-	"custom_emoji_id" int8,
-	FOREIGN KEY("multi_panel_id") REFERENCES multi_panels("id") ON DELETE CASCADE,
-	FOREIGN KEY ("panel_id") REFERENCES panels("panel_id") ON DELETE CASCADE,
-	PRIMARY KEY("multi_panel_id", "panel_id"),
-	UNIQUE("multi_panel_id", "position")
-);
-CREATE INDEX IF NOT EXISTS multi_panel_targets_multi_panel_id ON multi_panel_targets("multi_panel_id");
-`
-}
-
 func (p *MultiPanelTargets) GetPanels(ctx context.Context, multiPanelId int) (panels []PanelWithCustomization, e error) {
 	query := `
 SELECT

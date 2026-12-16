@@ -15,9 +15,6 @@ type DiscordStoreSkus struct {
 }
 
 var (
-	//go:embed sql/discord_store_skus/schema.sql
-	discordStoreSkusSchema string
-
 	//go:embed sql/discord_store_skus/get_sku.sql
 	discordStoreSkusGetSku string
 )
@@ -26,10 +23,6 @@ func newDiscordStoreSkusTable(db *pgxpool.Pool) *DiscordStoreSkus {
 	return &DiscordStoreSkus{
 		db,
 	}
-}
-
-func (DiscordStoreSkus) Schema() string {
-	return discordStoreSkusSchema
 }
 
 func (e *DiscordStoreSkus) GetSku(ctx context.Context, discordId uint64) (*model.Sku, error) {

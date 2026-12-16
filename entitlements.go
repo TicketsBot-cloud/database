@@ -17,9 +17,6 @@ type Entitlements struct {
 }
 
 var (
-	//go:embed sql/entitlements/schema.sql
-	entitlementsSchema string
-
 	//go:embed sql/entitlements/list_from_source.sql
 	entitlementsListFromSource string
 
@@ -61,10 +58,6 @@ func newEntitlementsTable(db *pgxpool.Pool) *Entitlements {
 	return &Entitlements{
 		db,
 	}
-}
-
-func (Entitlements) Schema() string {
-	return entitlementsSchema
 }
 
 func (e *Entitlements) ListFromSource(ctx context.Context, source model.EntitlementSource) ([]model.Entitlement, error) {
