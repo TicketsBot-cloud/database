@@ -10,7 +10,6 @@ require (
 	github.com/TicketsBot-cloud/common v0.0.0-20260905165836-38e4090764a4
 	github.com/google/uuid v1.6.0
 	github.com/jackc/pgtype v1.14.0
-	github.com/jackc/pgx v3.6.2+incompatible
 	github.com/jackc/pgx/v4 v4.18.3
 	github.com/json-iterator/go v1.1.12
 	go.uber.org/zap v1.27.1
@@ -26,7 +25,6 @@ require (
 	github.com/jackc/puddle v1.3.0 // indirect
 	github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd // indirect
 	github.com/modern-go/reflect2 v1.0.2 // indirect
-	github.com/pkg/errors v0.9.1 // indirect
 	go.uber.org/multierr v1.10.0 // indirect
 	golang.org/x/crypto v0.29.0 // indirect
 	golang.org/x/text v0.20.0 // indirect
