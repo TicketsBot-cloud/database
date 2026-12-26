@@ -41,10 +41,10 @@ WHERE panel_teams.panel_id = $1;
 `
 
 	rows, err := p.Query(ctx, query, panelId)
-	defer rows.Close()
 	if err != nil {
 		return nil, err
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var team SupportTeam
@@ -62,10 +62,10 @@ func (p *PanelTeamsTable) GetTeamIds(ctx context.Context, panelId int) (teamIds 
 	query := `SELECT "team_id" FROM panel_teams WHERE "panel_id" = $1;`
 
 	rows, err := p.Query(ctx, query, panelId)
-	defer rows.Close()
 	if err != nil {
 		return nil, err
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var id int

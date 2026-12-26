@@ -30,11 +30,11 @@ func (w *WhitelabelGuilds) GetGuilds(ctx context.Context, botId uint64) (guilds 
 	query := `SELECT "guild_id" from whitelabel_guilds WHERE "bot_id"=$1;`
 
 	rows, err := w.Query(ctx, query, botId)
-	defer rows.Close()
 	if err != nil {
 		e = err
 		return
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var id uint64

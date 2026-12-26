@@ -60,10 +60,10 @@ WHERE "panel_id" = $1
 ORDER BY "day_of_week" ASC;`
 
 	rows, err := p.Query(ctx, query, panelId)
-	defer rows.Close()
 	if err != nil {
 		return nil, err
 	}
+	defer rows.Close()
 
 	var supportHours []PanelSupportHours
 	for rows.Next() {
@@ -262,10 +262,10 @@ AND psh.enabled = true
 AND $3::TIME BETWEEN psh.start_time AND psh.end_time;`
 
 	rows, err := p.Query(ctx, query, guildId, dayOfWeek, currentTime)
-	defer rows.Close()
 	if err != nil {
 		return nil, err
 	}
+	defer rows.Close()
 
 	var panelIds []int
 	for rows.Next() {

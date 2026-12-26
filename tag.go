@@ -19,7 +19,6 @@ type Tag struct {
 
 type TagsTable struct {
 	*pgxpool.Pool
-	repository *Database
 }
 
 func newTag(db *pgxpool.Pool) *TagsTable {
@@ -88,11 +87,11 @@ WHERE "guild_id" = $1 AND LOWER("tag_id") = LOWER($2);
 func (t *TagsTable) GetTagIds(ctx context.Context, guildId uint64) (ids []string, e error) {
 	query := `SELECT LOWER("tag_id") from tags WHERE "guild_id"=$1;`
 	rows, err := t.Query(ctx, query, guildId)
-	defer rows.Close()
 	if err != nil && err != pgx.ErrNoRows {
 		e = err
 		return
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var id string

@@ -659,11 +659,11 @@ FROM tickets
 WHERE "guild_id" = $1 AND "user_id" = $2;`
 
 	rows, err := t.Query(ctx, query, guildId, userId)
-	defer rows.Close()
 	if err != nil && err != pgx.ErrNoRows {
 		e = err
 		return
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var ticket Ticket
@@ -714,11 +714,11 @@ FROM tickets
 WHERE "user_id" = $1 AND "open" = true AND "guild_id" = $2;`
 
 	rows, err := t.Query(ctx, query, userId, guildId)
-	defer rows.Close()
 	if err != nil && err != pgx.ErrNoRows {
 		e = err
 		return
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var ticket Ticket
@@ -830,11 +830,11 @@ LIMIT $4;`
 	}
 
 	rows, err := t.Query(ctx, query, guildId, userIdArray, before, limit)
-	defer rows.Close()
 	if err != nil && err != pgx.ErrNoRows {
 		e = err
 		return
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var ticket Ticket
@@ -888,11 +888,11 @@ LIMIT $4;`
 	}
 
 	rows, err := t.Query(ctx, query, guildId, userIdArray, before, limit)
-	defer rows.Close()
 	if err != nil && err != pgx.ErrNoRows {
 		e = err
 		return
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var ticket TicketWithCloseReason
@@ -939,11 +939,11 @@ LIMIT $4;`
 	}
 
 	rows, err := t.Query(ctx, query, guildId, userIdArray, after, limit)
-	defer rows.Close()
 	if err != nil && err != pgx.ErrNoRows {
 		e = err
 		return
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var ticket TicketWithCloseReason
@@ -982,11 +982,11 @@ WHERE "guild_id" = $1 AND "open" = true
 ORDER BY id DESC;`
 
 	rows, err := t.Query(ctx, query, guildId)
-	defer rows.Close()
 	if err != nil && err != pgx.ErrNoRows {
 		e = err
 		return
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var ticket Ticket
@@ -1081,11 +1081,11 @@ WHERE "guild_id" = $1 AND "open" = true AND "is_thread" = false
 ORDER BY id DESC;`
 
 	rows, err := t.Query(ctx, query, guildId)
-	defer rows.Close()
 	if err != nil && err != pgx.ErrNoRows {
 		e = err
 		return
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var ticket Ticket
@@ -1126,11 +1126,11 @@ ORDER BY "id" DESC LIMIT $2;`
 	}
 
 	rows, err := t.Query(ctx, query, guildId, limit, before)
-	defer rows.Close()
 	if err != nil && err != pgx.ErrNoRows {
 		e = err
 		return
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var ticket Ticket
@@ -1173,11 +1173,11 @@ ORDER BY tickets.id DESC LIMIT $2;`
 	}
 
 	rows, err := t.Query(ctx, query, guildId, limit, before)
-	defer rows.Close()
 	if err != nil && err != pgx.ErrNoRows {
 		e = err
 		return
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var ticket TicketWithCloseReason
@@ -1218,11 +1218,11 @@ WHERE tickets.guild_id = $1 AND tickets.open = false AND tickets.id > $3
 ORDER BY tickets.id ASC LIMIT $2;`
 
 	rows, err := t.Query(ctx, query, guildId, limit, after)
-	defer rows.Close()
 	if err != nil && err != pgx.ErrNoRows {
 		e = err
 		return
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var ticket TicketWithCloseReason
@@ -1271,10 +1271,10 @@ ORDER BY "id" DESC LIMIT $3;
 	}
 
 	rows, err := t.Query(ctx, query, guildId, userIds, limit, before)
-	defer rows.Close()
 	if err != nil && err != pgx.ErrNoRows {
 		return nil, err
 	}
+	defer rows.Close()
 
 	var tickets []Ticket
 	for rows.Next() {

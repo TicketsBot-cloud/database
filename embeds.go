@@ -324,6 +324,9 @@ WHERE "id" = $1;
 		embed.FooterIconUrl,
 		embed.Timestamp,
 	)
+	if err != nil {
+		return err
+	}
 
 	// Delete and recreate fields
 	if _, err := tx.Exec(ctx, `DELETE FROM embed_fields WHERE embed_id = $1;`, embed.Id); err != nil {

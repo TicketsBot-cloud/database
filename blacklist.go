@@ -37,11 +37,11 @@ LIMIT $2
 OFFSET $3;`
 
 	rows, err := b.Query(ctx, query, guildId, limit, offset)
-	defer rows.Close()
 	if err != nil {
 		e = err
 		return
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var userId uint64

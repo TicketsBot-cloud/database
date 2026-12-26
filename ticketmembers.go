@@ -35,11 +35,11 @@ CREATE INDEX IF NOT EXISTS ticket_members_user_id_idx ON ticket_members("user_id
 func (m *TicketMembers) Get(ctx context.Context, guildId uint64, ticketId int) (members []uint64, e error) {
 	query := `SELECT "user_id" FROM ticket_members WHERE "guild_id" = $1 AND "ticket_id" = $2;`
 	rows, err := m.Query(ctx, query, guildId, ticketId)
-	defer rows.Close()
 	if err != nil && err != pgx.ErrNoRows {
 		e = err
 		return
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var userId uint64

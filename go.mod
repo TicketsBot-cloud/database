@@ -1,8 +1,6 @@
 module github.com/TicketsBot-cloud/database
 
-go 1.22.0
-
-toolchain go1.22.4
+go 1.26.0
 
 // replace github.com/TicketsBot-cloud/common => ../common
 
@@ -26,6 +24,6 @@ require (
 	github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd // indirect
 	github.com/modern-go/reflect2 v1.0.2 // indirect
 	go.uber.org/multierr v1.10.0 // indirect
-	golang.org/x/crypto v0.29.0 // indirect
-	golang.org/x/text v0.20.0 // indirect
+	golang.org/x/crypto v0.62.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 )

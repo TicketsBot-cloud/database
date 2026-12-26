@@ -194,10 +194,10 @@ UNION
 `
 
 	rows, err := p.Query(ctx, query, userId)
-	defer rows.Close()
 	if err != nil {
 		return nil, err
 	}
+	defer rows.Close()
 
 	var participants []Participant
 	for rows.Next() {

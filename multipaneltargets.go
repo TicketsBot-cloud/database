@@ -99,11 +99,11 @@ WHERE "multi_panel_id" = $1
 ORDER BY multi_panel_targets.position ASC;`
 
 	rows, err := p.Query(ctx, query, multiPanelId)
-	defer rows.Close()
 	if err != nil {
 		e = err
 		return
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var pwc PanelWithCustomization
@@ -144,10 +144,10 @@ WHERE multi_panel_targets.panel_id = $1;
 `
 
 	rows, err := p.Query(ctx, query, panelId)
-	defer rows.Close()
 	if err != nil {
 		return nil, err
 	}
+	defer rows.Close()
 
 	var multiPanels []MultiPanel
 	for rows.Next() {

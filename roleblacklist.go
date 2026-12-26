@@ -48,11 +48,11 @@ func (b *RoleBlacklist) GetBlacklistedRoles(ctx context.Context, guildId uint64)
 	query := `SELECT "role_id" FROM role_blacklist WHERE "guild_id" = $1;`
 
 	rows, err := b.Query(ctx, query, guildId)
-	defer rows.Close()
 	if err != nil {
 		e = err
 		return
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var roleId uint64

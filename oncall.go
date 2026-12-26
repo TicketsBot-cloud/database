@@ -45,10 +45,10 @@ func (b *OnCall) GetUsersOnCall(ctx context.Context, guildId uint64) ([]uint64, 
 	query := `SELECT "user_id" FROM on_call WHERE "guild_id" = $1 AND "is_on_call" = true;`
 
 	rows, err := b.Query(ctx, query, guildId)
-	defer rows.Close()
 	if err != nil {
 		return nil, err
 	}
+	defer rows.Close()
 
 	var users []uint64
 	for rows.Next() {

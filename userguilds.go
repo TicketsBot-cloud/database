@@ -43,11 +43,11 @@ func (u *UserGuildsTable) Get(ctx context.Context, userId uint64) (guilds []User
 	query := `SELECT "guild_id", "name", "owner", "permissions", "icon" FROM user_guilds WHERE "user_id" = $1;`
 
 	rows, err := u.Query(ctx, query, userId)
-	defer rows.Close()
 	if err != nil && err != pgx.ErrNoRows {
 		e = err
 		return
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var guild UserGuild

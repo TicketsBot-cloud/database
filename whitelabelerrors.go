@@ -37,11 +37,11 @@ func (w *WhitelabelErrors) GetRecent(ctx context.Context, userId uint64, limit i
 	query := `SELECT "error", "error_time" FROM whitelabel_errors WHERE "user_id" = $1 ORDER BY "error_id" DESC LIMIT $2;`
 
 	rows, err := w.Query(ctx, query, userId, limit)
-	defer rows.Close()
 	if err != nil {
 		e = err
 		return
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var error WhitelabelError

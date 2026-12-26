@@ -50,10 +50,10 @@ func (p *RolePermissions) IsAdmin(ctx context.Context, roleId uint64) (admin boo
 
 func (p *RolePermissions) GetAdminRoles(ctx context.Context, guildId uint64) (adminRoles []uint64, e error) {
 	rows, err := p.Query(ctx, `SELECT "role_id" from role_permissions WHERE "guild_id" = $1 AND "admin" = true;`, guildId)
-	defer rows.Close()
 	if err != nil && err != pgx.ErrNoRows {
 		e = err
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var roleId uint64
@@ -70,10 +70,10 @@ func (p *RolePermissions) GetAdminRoles(ctx context.Context, guildId uint64) (ad
 
 func (p *RolePermissions) GetSupportRoles(ctx context.Context, guildId uint64) (supportRoles []uint64, e error) {
 	rows, err := p.Query(ctx, `SELECT "role_id" from role_permissions WHERE "guild_id" = $1 AND ("admin" = true OR "support" = true);`, guildId)
-	defer rows.Close()
 	if err != nil && err != pgx.ErrNoRows {
 		e = err
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var roleId uint64
@@ -91,10 +91,10 @@ func (p *RolePermissions) GetSupportRoles(ctx context.Context, guildId uint64) (
 func (p *RolePermissions) GetSupportRolesOnly(ctx context.Context, guildId uint64) (supportRoles []uint64, e error) {
 	query := `SELECT "role_id" from role_permissions WHERE "guild_id" = $1 AND "admin" = false AND "support" = true;`
 	rows, err := p.Query(ctx, query, guildId)
-	defer rows.Close()
 	if err != nil && err != pgx.ErrNoRows {
 		e = err
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var roleId uint64

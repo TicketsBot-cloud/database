@@ -8,48 +8,48 @@ import (
 )
 
 type Panel struct {
-	PanelId                        int     `json:"panel_id"`
-	MessageId                      uint64  `json:"message_id,string"`
-	ChannelId                      uint64  `json:"channel_id,string"`
-	GuildId                        uint64  `json:"guild_id,string"`
-	Title                          string  `json:"title"`
-	Content                        string  `json:"content"`
-	Colour                         *int32  `json:"colour"`
-	TargetCategory                 uint64  `json:"category_id,string"`
-	EmojiName                      *string `json:"emoji_name"`
-	EmojiId                        *uint64 `json:"emoji_id,string"`
-	EmojiAnimated                  bool    `json:"emoji_animated"`
-	WelcomeMessageEmbed            *int    `json:"welcome_message_embed"`
-	WithDefaultTeam                bool    `json:"default_team"`
-	CustomId                       string  `json:"custom_id"`
-	ImageUrl                       *string `json:"image_url,omitempty"`
-	ThumbnailUrl                   *string `json:"thumbnail_url,omitempty"`
-	ButtonStyle                    int     `json:"button_style,string"`
-	ButtonLabel                    string  `json:"button_label"`
-	FormId                         *int    `json:"form_id"`
-	NamingScheme                   *string `json:"naming_scheme"`
-	ForceDisabled                  bool    `json:"force_disabled"`
-	Disabled                       bool    `json:"disabled"`
-	ExitSurveyFormId               *int    `json:"exit_survey_form_id"`
-	PendingCategory                *uint64 `json:"pending_category,string"`
-	MentionBehaviour               string  `json:"mention_behaviour"`
-	TranscriptChannelId            *uint64 `json:"transcript_channel_id,string,omitempty"`
-	UseThreads                     bool    `json:"use_threads"`
-	TicketNotificationChannel      *uint64 `json:"ticket_notification_channel,string,omitempty"`
-	CooldownSeconds                int     `json:"cooldown_seconds"`
-	TicketLimit                    *uint8  `json:"ticket_limit,omitempty"`
-	HideCloseButton                bool    `json:"hide_close_button"`
-	HideCloseWithReasonButton      bool    `json:"hide_close_with_reason_button"`
-	HideClaimButton                bool    `json:"hide_claim_button"`
-	ShowInOpenCommand              bool    `json:"show_in_open_command"`
-	StoreTranscripts               bool    `json:"store_transcripts"`
-	OverflowEnabled                bool    `json:"overflow_enabled"`
-	OverflowCategoryId             *uint64 `json:"overflow_category_id,string"`
-	UsersCanClose                  bool    `json:"users_can_close"`
-	CloseConfirmation              bool    `json:"close_confirmation"`
-	FeedbackEnabled                bool    `json:"feedback_enabled"`
-	SupportCanView                 bool    `json:"support_can_view"`
-	SupportCanType                 bool    `json:"support_can_type"`
+	PanelId                   int     `json:"panel_id"`
+	MessageId                 uint64  `json:"message_id,string"`
+	ChannelId                 uint64  `json:"channel_id,string"`
+	GuildId                   uint64  `json:"guild_id,string"`
+	Title                     string  `json:"title"`
+	Content                   string  `json:"content"`
+	Colour                    *int32  `json:"colour"`
+	TargetCategory            uint64  `json:"category_id,string"`
+	EmojiName                 *string `json:"emoji_name"`
+	EmojiId                   *uint64 `json:"emoji_id,string"`
+	EmojiAnimated             bool    `json:"emoji_animated"`
+	WelcomeMessageEmbed       *int    `json:"welcome_message_embed"`
+	WithDefaultTeam           bool    `json:"default_team"`
+	CustomId                  string  `json:"custom_id"`
+	ImageUrl                  *string `json:"image_url,omitempty"`
+	ThumbnailUrl              *string `json:"thumbnail_url,omitempty"`
+	ButtonStyle               int     `json:"button_style,string"`
+	ButtonLabel               string  `json:"button_label"`
+	FormId                    *int    `json:"form_id"`
+	NamingScheme              *string `json:"naming_scheme"`
+	ForceDisabled             bool    `json:"force_disabled"`
+	Disabled                  bool    `json:"disabled"`
+	ExitSurveyFormId          *int    `json:"exit_survey_form_id"`
+	PendingCategory           *uint64 `json:"pending_category,string"`
+	MentionBehaviour          string  `json:"mention_behaviour"`
+	TranscriptChannelId       *uint64 `json:"transcript_channel_id,string,omitempty"`
+	UseThreads                bool    `json:"use_threads"`
+	TicketNotificationChannel *uint64 `json:"ticket_notification_channel,string,omitempty"`
+	CooldownSeconds           int     `json:"cooldown_seconds"`
+	TicketLimit               *uint8  `json:"ticket_limit,omitempty"`
+	HideCloseButton           bool    `json:"hide_close_button"`
+	HideCloseWithReasonButton bool    `json:"hide_close_with_reason_button"`
+	HideClaimButton           bool    `json:"hide_claim_button"`
+	ShowInOpenCommand         bool    `json:"show_in_open_command"`
+	StoreTranscripts          bool    `json:"store_transcripts"`
+	OverflowEnabled           bool    `json:"overflow_enabled"`
+	OverflowCategoryId        *uint64 `json:"overflow_category_id,string"`
+	UsersCanClose             bool    `json:"users_can_close"`
+	CloseConfirmation         bool    `json:"close_confirmation"`
+	FeedbackEnabled           bool    `json:"feedback_enabled"`
+	SupportCanView            bool    `json:"support_can_view"`
+	SupportCanType            bool    `json:"support_can_type"`
 }
 
 type PanelWithWelcomeMessage struct {
@@ -306,10 +306,10 @@ WHERE panels.guild_id = $1
 AND panels.panel_id = $2;`
 
 	rows, err := p.Query(ctx, query, guildId, panelId)
-	defer rows.Close()
 	if err != nil {
 		return nil, err
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var pan Panel
@@ -591,10 +591,10 @@ WHERE "guild_id" = $1
 ORDER BY "panel_id" ASC;`
 
 	rows, err := p.Query(ctx, query, guildId)
-	defer rows.Close()
 	if err != nil {
 		return nil, err
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var panel Panel
@@ -674,10 +674,10 @@ WHERE panels.guild_id = $1
 ORDER BY panels.panel_id ASC;`
 
 	rows, err := p.Query(ctx, query, guildId)
-	defer rows.Close()
 	if err != nil {
 		return nil, err
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var panel Panel

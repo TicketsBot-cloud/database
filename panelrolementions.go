@@ -32,11 +32,11 @@ func (p *PanelRoleMentions) GetRoles(ctx context.Context, panelId int) (roles []
 	query := `SELECT "role_id" from panel_role_mentions WHERE "panel_id"=$1;`
 
 	rows, err := p.Query(ctx, query, panelId)
-	defer rows.Close()
 	if err != nil {
 		e = err
 		return
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var roleId uint64

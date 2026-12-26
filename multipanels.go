@@ -117,10 +117,10 @@ WHERE "guild_id" = $1;
 `
 
 	rows, err := p.Query(ctx, query, guildId)
-	defer rows.Close()
 	if err != nil {
 		return nil, err
 	}
+	defer rows.Close()
 
 	var panels []MultiPanel
 	for rows.Next() {

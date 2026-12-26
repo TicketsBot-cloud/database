@@ -53,10 +53,10 @@ func (p *Permissions) IsAdmin(ctx context.Context, guildId, userId uint64) (admi
 
 func (p *Permissions) GetAdmins(ctx context.Context, guildId uint64) (admins []uint64, e error) {
 	rows, err := p.Query(ctx, `SELECT "user_id" from permissions WHERE "guild_id" = $1 AND "admin" = true;`, guildId)
-	defer rows.Close()
 	if err != nil && err != pgx.ErrNoRows {
 		e = err
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var userId uint64
@@ -73,10 +73,10 @@ func (p *Permissions) GetAdmins(ctx context.Context, guildId uint64) (admins []u
 
 func (p *Permissions) GetSupport(ctx context.Context, guildId uint64) (support []uint64, e error) {
 	rows, err := p.Query(ctx, `SELECT "user_id" from permissions WHERE "guild_id" = $1 AND ("admin" = true OR "support" = true);`, guildId)
-	defer rows.Close()
 	if err != nil && err != pgx.ErrNoRows {
 		e = err
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var userId uint64
@@ -94,10 +94,10 @@ func (p *Permissions) GetSupport(ctx context.Context, guildId uint64) (support [
 func (p *Permissions) GetSupportOnly(ctx context.Context, guildId uint64) (support []uint64, e error) {
 	query := `SELECT "user_id" from permissions WHERE "guild_id" = $1 AND "admin" = false AND "support" = true;`
 	rows, err := p.Query(ctx, query, guildId)
-	defer rows.Close()
 	if err != nil && err != pgx.ErrNoRows {
 		e = err
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var userId uint64
